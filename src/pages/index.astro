@@ -9,6 +9,7 @@ import Faq from '../components/Faq.astro';
 import CtaAgenda from '../components/CtaAgenda.astro';
 import Icone from '../components/Icone.astro';
 import { faqSchema } from '../seo';
+import { PAGINAS, urlPagina } from '../paginas';
 
 const posts = (await getCollection('blog', ({ data }) => !data.rascunho))
   .sort((a, b) => b.data.data.valueOf() - a.data.data.valueOf())
@@ -22,50 +23,14 @@ const fatos = [
 ];
 
 const momentos = [
-  'A ansiedade não te deixa descansar, nem quando está tudo bem',
-  'Você anda sem energia e as coisas perderam a graça',
-  'As brigas no relacionamento são sempre sobre a mesma coisa',
-  'Está difícil ser quem você é em casa, no trabalho ou na família',
-  'Uma perda, separação ou mudança mexeu mais do que você esperava',
-  'Você se cobra demais e nunca acha que é suficiente',
+  { texto: 'A ansiedade não te deixa descansar, nem quando está tudo bem', link: '/psicologo-ansiedade-campo-grande/' },
+  { texto: 'Você anda sem energia e as coisas perderam a graça', link: '/psicologo-depressao-campo-grande/' },
+  { texto: 'As brigas no relacionamento são sempre sobre a mesma coisa', link: '/terapia-de-casal-campo-grande/' },
+  { texto: 'Está difícil ser quem você é em casa, no trabalho ou na família', link: '/psicologo-lgbt-campo-grande/' },
+  { texto: 'A convivência em casa virou motivo de desgaste', link: '/terapia-familiar-campo-grande/' },
+  { texto: 'Você está em dúvida sobre o curso ou a carreira', link: '/orientacao-vocacional-campo-grande/' },
 ];
 
-const principais = [
-  {
-    titulo: 'Psicoterapia individual',
-    texto: 'Para adolescentes e adultos que querem entender o que sentem, lidar com a ansiedade, a tristeza ou a autocobrança e mudar o que não serve mais.',
-    link: '#como-funciona',
-    linkTexto: 'Como funciona',
-  },
-  {
-    titulo: 'Terapia de casal',
-    texto: 'Para casais de qualquer formação olharem juntos para a comunicação, os conflitos que se repetem e as decisões difíceis.',
-    link: '/terapia-de-casal-campo-grande/',
-    linkTexto: 'Saiba mais sobre terapia de casal',
-  },
-  {
-    titulo: 'Terapia inclusiva e LGBTQIA+',
-    texto: 'Atendimento afirmativo: seu nome, seus pronomes e sua história respeitados. Identidade e orientação nunca são tratadas como algo a corrigir.',
-    link: '/psicologo-lgbt-campo-grande/',
-    linkTexto: 'Saiba mais sobre o atendimento inclusivo',
-  },
-];
-
-const outros = [
-  { titulo: 'Terapia familiar', texto: 'Para conviver melhor e atravessar juntos um momento difícil.' },
-  { titulo: 'Aconselhamento breve', texto: 'Acompanhamento curto e focado em momentos de crise.' },
-  { titulo: 'Grupo terapêutico', texto: 'Grupos conduzidos com terapia narrativa.' },
-  { titulo: 'Orientação vocacional', texto: 'Escolha de curso, mudança de carreira, recomeços.' },
-  { titulo: 'Avaliação psicológica', texto: 'Testes e avaliação de candidatos para empresas.' },
-];
-
-const trajetoria = [
-  { periodo: '2011 até hoje', titulo: 'Consultório particular em Campo Grande' },
-  { periodo: '2014 a 2018', titulo: 'Clínica Logus: psicoterapia breve, TCC e terapia narrativa' },
-  { periodo: '2012 a 2020', titulo: 'Instituto KMC: voluntário com famílias em situação de risco' },
-  { periodo: '2013 a 2014', titulo: 'Pestalozzi/MS: psicólogo educacional' },
-  { periodo: '2006 a 2011', titulo: 'Graduação em Psicologia pela UCDB' },
-];
 
 const passos = [
   { titulo: 'Escolha um horário', texto: 'Na agenda online você vê os horários livres e os valores, e marca direto. Se tiver dúvida antes, me chama no WhatsApp.' },
@@ -87,7 +52,7 @@ const faq = [
   <section class="hero">
     <div class="wrap hero__grid">
       <div class="hero__texto">
-        <h1>Psicólogo em Campo Grande <span class="h1-sub">presencial e online</span></h1>
+        <h1>Psicólogo em Campo Grande MS <span class="h1-sub">presencial e online</span></h1>
         <p class="lead">
           Sou Marcel Paulino, psicólogo clínico desde 2011. Atendo adolescentes, adultos, casais e
           famílias com terapia cognitivo-comportamental e terapia narrativa, num espaço sem julgamento.
@@ -119,7 +84,7 @@ const faq = [
     <div class="wrap">
       <h2 class="centro">Quando procurar terapia</h2>
       <ul class="lista-check momentos">
-        {momentos.map((m) => <li>{m}</li>)}
+        {momentos.map((m) => <li><a href={m.link}>{m.texto}</a></li>)}
       </ul>
       <p class="momentos__fim">
         Você não precisa estar em crise nem saber exatamente o que dizer. A primeira conversa serve para isso.
@@ -130,21 +95,19 @@ const faq = [
   <!-- ATENDIMENTOS -->
   <section id="atendimento" class="section">
     <div class="wrap">
-      <h2>Como posso te ajudar</h2>
-      <div class="cards">
-        {principais.map((a) => (
-          <article class="card">
-            <h3>{a.titulo}</h3>
-            <p>{a.texto}</p>
-            <a class="link-sec" href={a.link}>{a.linkTexto}</a>
-          </article>
-        ))}
-      </div>
-      <ul class="outros">
-        {outros.map((o) => (
-          <li><strong>{o.titulo}.</strong> {o.texto}</li>
+      <h2>Atendimentos</h2>
+      <p class="lead">Psicoterapia para adolescentes, adultos, casais e famílias, presencial em Campo Grande e online.</p>
+      <ul class="cards">
+        {Object.entries(PAGINAS).map(([slug, p]) => (
+          <li class="card">
+            <h3><a href={urlPagina(slug)}>{p.nome}</a></h3>
+            <p>{p.resumo}</p>
+          </li>
         ))}
       </ul>
+      <p class="outros">
+        Também atendo com <strong>aconselhamento breve</strong>, para momentos de crise, e <strong>grupos terapêuticos</strong> com terapia narrativa.
+      </p>
     </div>
   </section>
 
@@ -168,22 +131,19 @@ const faq = [
         <p class="eyebrow">Sobre mim</p>
         <h2>Olá, sou Marcel</h2>
         <p>
-          Sou casado, pai da Lara e da Zoe, e dos pets Sexta-Feira e Thyka. Ouvir pessoas é uma
-          paixão que vem da adolescência e que se confirmou quando decidi cursar Psicologia: deixei
-          três anos de Ciência da Computação e troquei a lógica dos números pela subjetividade humana.
+          Sou psicólogo clínico, formado pela UCDB, e atendo em Campo Grande desde 2011. Casado, pai
+          da Lara e da Zoe. Antes da Psicologia, cursei três anos de Ciência da Computação: troquei a
+          lógica dos números pela subjetividade humana.
         </p>
         <p>
           Trabalho com <strong>terapia cognitivo-comportamental</strong>, que ajuda a identificar
           pensamentos e padrões que fazem mal e a construir estratégias práticas, e com
           <strong> terapia narrativa</strong>, que separa a pessoa do problema e abre espaço para
-          reescrever a própria história.
+          reescrever a própria história. Fui psicólogo na Clínica Logus e, de 2012 a 2020, voluntário
+          no Instituto KMC, atendendo famílias em situação de risco.
         </p>
-        <ul class="trajetoria">
-          {trajetoria.map((t) => (
-            <li><span>{t.periodo}</span>{t.titulo}</li>
-          ))}
-        </ul>
-        <p class="sobre__crp">{SITE.crp} · <a href={SITE.linkedin} target="_blank" rel="noopener">Ver perfil no LinkedIn</a></p>
+        <p class="sobre__crp">{SITE.crp}</p>
+        <a class="btn btn--contorno" href="/sobre/">Conheça minha trajetória</a>
       </div>
     </div>
   </section>
@@ -312,20 +272,26 @@ const faq = [
   /* MOMENTOS */
   .momentos { margin-top: 2.2rem; }
   @media (min-width: 760px) { .momentos { grid-template-columns: 1fr 1fr; gap: 0.8rem; } }
+  .momentos a { color: var(--tinta); text-decoration: none; }
+  .momentos a:hover { color: var(--azul); text-decoration: underline; }
   .momentos__fim { text-align: center; color: var(--tinta-suave); margin: 2rem auto 0; max-width: 38rem; }
 
   /* ATENDIMENTOS */
-  .cards { display: grid; gap: 1.1rem; margin-top: 2rem; }
+  .cards { list-style: none; padding: 0; display: grid; gap: 1.1rem; margin: 2rem 0 0; }
   .card { background: var(--areia); border-radius: var(--raio); padding: 1.8rem; display: flex; flex-direction: column; }
   .card h3 { font-size: 1.3rem; }
   .card h3 a { color: inherit; text-decoration: none; }
   .card p { color: var(--tinta-suave); flex: 1; }
   .card .link-sec { font-size: 0.95rem; }
-  @media (min-width: 900px) { .cards { grid-template-columns: repeat(3, 1fr); } }
-  .outros { list-style: none; margin: 1.8rem 0 0; padding: 0; display: grid; gap: 0.2rem 2.5rem; color: var(--tinta-suave); }
-  .outros li { padding: 0.75rem 0; border-bottom: 1px solid var(--linha); }
+  @media (min-width: 700px) { .cards { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1000px) { .cards { grid-template-columns: repeat(3, 1fr); } }
+  .card { position: relative; transition: background 0.2s; }
+  .card:hover { background: var(--azul-suave); }
+  .card h3 a { color: var(--tinta); text-decoration: none; }
+  .card h3 a::after { content: ''; position: absolute; inset: 0; border-radius: var(--raio); }
+  .card p { margin: 0; }
+  .outros { margin: 1.8rem 0 0; color: var(--tinta-suave); }
   .outros strong { color: var(--tinta); }
-  @media (min-width: 800px) { .outros { grid-template-columns: 1fr 1fr; } }
 
   /* FRASE */
   .frase { background: var(--azul-escuro); color: #fff; padding: clamp(4rem, 8vw, 6rem) 0; }

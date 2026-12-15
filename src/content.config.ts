@@ -12,4 +12,24 @@ const blog = defineCollection({
   }),
 });
 
-export const collections = { blog };
+// Páginas de serviço/tema: uma por intenção de busca (SEO). O corpo em Markdown é o conteúdo principal.
+const servicos = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/servicos' }),
+  schema: z.object({
+    seoTitle: z.string().max(62),
+    description: z.string().max(160),
+    h1: z.string(),
+    migalha: z.string(),
+    servico: z.string(),
+    lead: z.string(),
+    cta: z.string().default('Agendar consulta'),
+    sinaisTitulo: z.string(),
+    sinaisIntro: z.string().optional(),
+    sinais: z.array(z.string()),
+    faq: z.array(z.object({ p: z.string(), r: z.string() })),
+    relacionados: z.array(z.string()).default([]),
+    areaServed: z.enum(['local', 'brasil']).default('local'),
+  }),
+});
+
+export const collections = { blog, servicos };
