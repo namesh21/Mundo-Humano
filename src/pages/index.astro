@@ -4,7 +4,7 @@ import { Image } from 'astro:assets';
 import { SITE, whatsappLink, telefoneFormatado } from '../config';
 import { getCollection } from 'astro:content';
 import fotoHero from '../assets/foto-montanha.jpg';
-import fotoSobre from '../assets/marcel-paulino.webp';
+import fotoSobre from '../assets/marcel-consultorio.jpg';
 import Faq from '../components/Faq.astro';
 import CtaAgenda from '../components/CtaAgenda.astro';
 import Icone from '../components/Icone.astro';
@@ -132,7 +132,7 @@ const faq = [
   <section id="sobre" class="section">
     <div class="wrap sobre__grid">
       <figure class="sobre__foto">
-        <Image src={fotoSobre} alt="Marcel Paulino com a filha nos ombros" widths={[400, 640]} sizes="(min-width: 900px) 400px, 86vw" />
+        <Image src={fotoSobre} alt="Marcel Paulino no consultório, no Jardim Bela Vista, em Campo Grande" widths={[400, 640]} sizes="(min-width: 900px) 400px, 86vw" />
       </figure>
       <div>
         <p class="eyebrow">Sobre mim</p>
