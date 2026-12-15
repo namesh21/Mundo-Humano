@@ -1,6 +1,7 @@
 ---
 import { SITE, telefoneFormatado, whatsappLink } from '../config';
 import Logo from './Logo.astro';
+import { PAGINAS, urlPagina } from '../paginas';
 const ano = new Date().getFullYear();
 ---
 <footer class="footer">
@@ -14,15 +15,14 @@ const ano = new Date().getFullYear();
     <div>
       <p class="footer__titulo">Atendimentos</p>
       <ul>
-        <li><a href="/terapia-de-casal-campo-grande/">Terapia de casal em Campo Grande</a></li>
-        <li><a href="/psicologo-lgbt-campo-grande/">Psicólogo LGBTQIA+ e terapia inclusiva</a></li>
-        <li><a href="/#atendimento">Psicoterapia individual e familiar</a></li>
-        <li><a href="/#atendimento">Atendimento online</a></li>
+        {Object.entries(PAGINAS).map(([slug, p]) => <li><a href={urlPagina(slug)}>{p.nome}</a></li>)}
       </ul>
     </div>
     <div>
       <p class="footer__titulo">Contato</p>
       <ul>
+        <li><a href="/sobre/">Sobre Marcel Paulino</a></li>
+        <li><a href="/contato/">Contato e endereço</a></li>
         <li><a href={SITE.agenda} target="_blank" rel="noopener">Agenda online</a></li>
         <li><a href={whatsappLink()} target="_blank" rel="noopener">WhatsApp {telefoneFormatado()}</a></li>
         <li><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>

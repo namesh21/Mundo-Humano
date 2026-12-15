@@ -1,0 +1,92 @@
+---
+import Base from '../layouts/Base.astro';
+import Icone from '../components/Icone.astro';
+import { SITE, whatsappLink, telefoneFormatado } from '../config';
+import { breadcrumbSchema } from '../seo';
+---
+<Base
+  seoTitle="Contato e Agendamento | Psicólogo Marcel Paulino, Campo Grande"
+  description="Agende sua consulta com o psicólogo Marcel Paulino em Campo Grande/MS: Rua Patagônia, 443B, Jardim Bela Vista. WhatsApp (67) 98167-1304."
+  schema={[breadcrumbSchema(Astro.site!, [{ nome: 'Contato', path: '/contato/' }])]}
+>
+  <section class="page-hero">
+    <div class="wrap">
+      <nav class="breadcrumb" aria-label="Você está em">
+        <a href="/">Início</a> <span aria-hidden="true">/</span> <span>Contato</span>
+      </nav>
+      <h1>Contato e agendamento</h1>
+      <p class="lead">
+        A forma mais rápida de marcar é pela agenda online, onde você vê os horários livres e os
+        valores. Se preferir tirar dúvidas antes, me chama no WhatsApp.
+      </p>
+      <div class="page-hero__ctas">
+        <a class="btn btn--primary" href={SITE.agenda} target="_blank" rel="noopener"><Icone nome="agenda" />Abrir a agenda online</a>
+        <a class="btn btn--contorno" href={whatsappLink()} target="_blank" rel="noopener"><Icone nome="whatsapp" />WhatsApp {telefoneFormatado()}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap contato">
+      <div class="contato__item">
+        <Icone nome="local" />
+        <div>
+          <h2>Consultório</h2>
+          <p>{SITE.endereco}<br />{SITE.bairro}, {SITE.cidade}/{SITE.uf}</p>
+          <a class="link-sec" href={SITE.mapa} target="_blank" rel="noopener">Abrir no Google Maps</a>
+        </div>
+      </div>
+      <div class="contato__item">
+        <Icone nome="relogio" />
+        <div>
+          <h2>Horários</h2>
+          <p>
+            Presencial: {SITE.horarios.presencial.toLowerCase()}<br />
+            Online: {SITE.horarios.online.toLowerCase()}<br />
+            {SITE.horarios.domingo}
+          </p>
+        </div>
+      </div>
+      <div class="contato__item">
+        <Icone nome="whatsapp" />
+        <div>
+          <h2>Fale comigo</h2>
+          <p>
+            WhatsApp e telefone: <a href={whatsappLink()} target="_blank" rel="noopener">{telefoneFormatado()}</a><br />
+            E-mail: <a href={`mailto:${SITE.email}`}>{SITE.email}</a><br />
+            Agenda: <a href={SITE.agenda} target="_blank" rel="noopener" class="quebra">{SITE.agenda.replace('https://', '')}</a>
+          </p>
+        </div>
+      </div>
+      <div class="contato__item">
+        <Icone nome="cartao" />
+        <div>
+          <h2>Pagamento</h2>
+          <p>{SITE.pagamento}. Os valores das sessões estão na agenda online.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap crise">
+      <h2 class="h3">Em crise agora?</h2>
+      <p>
+        Este contato não é um serviço de urgência. Se você está em sofrimento intenso ou em risco,
+        ligue para o CVV no <strong>188</strong> (24 horas, gratuito) ou para o SAMU no <strong>192</strong>.
+      </p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .contato { display: grid; gap: 1rem; }
+  .contato__item { display: flex; gap: 1rem; padding: 1.8rem; border: 1px solid var(--linha); border-radius: var(--raio); }
+  .contato__item > :global(svg) { width: 28px; height: 28px; flex: none; color: var(--azul); }
+  .contato__item h2 { font-size: 1.2rem; margin-bottom: 0.4rem; }
+  .contato__item p { color: var(--tinta-suave); }
+  .quebra { word-break: break-all; }
+  @media (min-width: 800px) { .contato { grid-template-columns: 1fr 1fr; } }
+  .crise { background: var(--azul-suave); border-radius: var(--raio); padding: 1.8rem 2rem; }
+  .crise p { margin: 0; color: var(--tinta-suave); }
+</style>

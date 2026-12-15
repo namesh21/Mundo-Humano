@@ -19,14 +19,14 @@ export const breadcrumbSchema = (site: URL, itens: { nome: string; path: string 
   })),
 });
 
-export const serviceSchema = (site: URL, nome: string, descricao: string, path: string) => ({
+export const serviceSchema = (site: URL, nome: string, descricao: string, path: string, area: 'local' | 'brasil' = 'local') => ({
   '@type': 'Service',
   name: nome,
   serviceType: nome,
   description: descricao,
   url: new URL(path, site).href,
   provider: { '@id': new URL('/#consultorio', site).href },
-  areaServed: { '@type': 'City', name: `${SITE.cidade}, ${SITE.uf}` },
+  areaServed: area === 'brasil' ? { '@type': 'Country', name: 'Brasil' } : { '@type': 'City', name: `${SITE.cidade}, ${SITE.uf}` },
   availableChannel: [
     {
       '@type': 'ServiceChannel',

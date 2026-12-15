@@ -1,0 +1,117 @@
+---
+// Modelo das páginas de atendimento (uma por intenção de busca).
+import Base from '../layouts/Base.astro';
+import Faq from '../components/Faq.astro';
+import CtaAgenda from '../components/CtaAgenda.astro';
+import Icone from '../components/Icone.astro';
+import { getCollection, render } from 'astro:content';
+import { SITE, whatsappLink } from '../config';
+import { PAGINAS, urlPagina } from '../paginas';
+import { faqSchema, breadcrumbSchema, serviceSchema } from '../seo';
+
+export async function getStaticPaths() {
+  const paginas = await getCollection('servicos');
+  return paginas.map((pagina) => ({ params: { servico: pagina.id }, props: { pagina } }));
+}
+
+const { pagina } = Astro.props;
+const d = pagina.data;
+const { Content } = await render(pagina);
+const path = urlPagina(pagina.id);
+
+const schema = [
+  breadcrumbSchema(Astro.site!, [{ nome: d.migalha, path }]),
+  serviceSchema(Astro.site!, d.servico, d.description, path, d.areaServed),
+  faqSchema(d.faq),
+];
+const relacionados = d.relacionados.filter((s) => PAGINAS[s]);
+---
+<Base seoTitle={d.seoTitle} description={d.description} schema={schema}>
+  <section class="page-hero">
+    <div class="wrap">
+      <nav class="breadcrumb" aria-label="Você está em">
+        <a href="/">Início</a> <span aria-hidden="true">/</span> <span>{d.migalha}</span>
+      </nav>
+      <h1>{d.h1}</h1>
+      <p class="lead">{d.lead}</p>
+      <div class="page-hero__ctas">
+        <a class="btn btn--primary" href={SITE.agenda} target="_blank" rel="noopener"><Icone nome="agenda" />{d.cta}</a>
+        <a class="btn btn--contorno" href={whatsappLink()} target="_blank" rel="noopener"><Icone nome="whatsapp" />Tirar dúvidas no WhatsApp</a>
+      </div>
+      <p class="page-hero__meta">
+        {SITE.profissional}, psicólogo clínico ({SITE.crp}). Presencial no {SITE.bairro}, em Campo Grande, e online.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section--areia">
+    <div class="wrap duas-col">
+      <div>
+        <h2>{d.sinaisTitulo}</h2>
+        {d.sinaisIntro && <p class="lead">{d.sinaisIntro}</p>}
+      </div>
+      <ul class="lista-check">
+        {d.sinais.map((s) => <li>{s}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap prose-wide conteudo">
+      <Content />
+    </div>
+  </section>
+
+  <section class="section section--areia">
+    <div class="wrap duas-col">
+      <div>
+        <h2 class="h3">Quem atende</h2>
+        <p>
+          <strong>{SITE.profissional}</strong>, psicólogo clínico ({SITE.crp}), formado pela UCDB e
+          atendendo em Campo Grande desde 2011, com terapia cognitivo-comportamental e terapia narrativa.
+        </p>
+        <p><a class="link-sec" href="/sobre/">Conheça a trajetória</a></p>
+      </div>
+      <div>
+        <h2 class="h3">Dúvidas frequentes</h2>
+        <Faq itens={d.faq} />
+      </div>
+    </div>
+  </section>
+
+  {relacionados.length > 0 && (
+    <section class="section relacionados">
+      <div class="wrap">
+        <h2 class="h3">Veja também</h2>
+        <ul>
+          {relacionados.map((s) => (
+            <li>
+              <a href={urlPagina(s)}>{PAGINAS[s].nome}</a>
+              <p>{PAGINAS[s].resumo}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  <CtaAgenda />
+</Base>
+
+<style>
+  .page-hero__meta { margin: 1.6rem 0 0; font-size: 0.92rem; color: var(--tinta-suave); }
+  .page-hero :global(.btn--contorno) { background: #fff; }
+  .conteudo :global(h2) { font-size: clamp(1.6rem, 3vw, 2.1rem); margin-top: 2.6rem; }
+  .conteudo :global(h2:first-child) { margin-top: 0; }
+  .conteudo :global(h3) { margin-top: 1.8rem; }
+  .conteudo :global(ul) { color: var(--tinta-suave); padding-left: 1.2rem; }
+  .conteudo :global(li) { margin-bottom: 0.4rem; }
+  .conteudo :global(strong) { color: var(--tinta); }
+  .conteudo :global(a) { font-weight: 600; }
+  .relacionados ul { list-style: none; margin: 1.5rem 0 0; padding: 0; display: grid; gap: 1rem; }
+  .relacionados li { border: 1px solid var(--linha); border-radius: var(--raio); padding: 1.4rem; }
+  .relacionados a { font-weight: 700; font-size: 1.1rem; text-decoration: none; }
+  .relacionados a:hover { text-decoration: underline; }
+  .relacionados p { margin: 0.4rem 0 0; color: var(--tinta-suave); font-size: 0.95rem; }
+  @media (min-width: 800px) { .relacionados ul { grid-template-columns: repeat(3, 1fr); } }
+</style>
