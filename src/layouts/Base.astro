@@ -48,20 +48,18 @@ const negocio = {
   ],
   knowsAbout: [
     'Psicoterapia',
+    'Psicoterapia de orientação psicanalítica',
     'Terapia de casal',
     'Terapia familiar',
-    'Terapia cognitivo-comportamental',
-    'Terapia narrativa',
+    'Psicoterapia para adolescentes',
     'Atendimento psicológico LGBTQIA+',
-    'Orientação vocacional',
-    'Avaliação psicológica',
   ],
   potentialAction: {
     '@type': 'ReserveAction',
     name: 'Agendar consulta',
     target: { '@type': 'EntryPoint', urlTemplate: SITE.agenda },
   },
-  sameAs: [SITE.linkedin],
+  sameAs: [SITE.instagram, SITE.linkedin],
   founder: {
     '@type': 'Person',
     '@id': new URL('/#marcel', Astro.site).href,
@@ -69,7 +67,7 @@ const negocio = {
     jobTitle: 'Psicólogo Clínico',
     identifier: SITE.crp,
     alumniOf: { '@type': 'CollegeOrUniversity', name: 'Universidade Católica Dom Bosco' },
-    sameAs: [SITE.linkedin],
+    sameAs: [SITE.instagram, SITE.linkedin],
   },
 };
 ---

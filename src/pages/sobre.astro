@@ -10,7 +10,7 @@ import fotoMontanha from '../assets/foto-montanha.jpg';
 
 const trajetoria = [
   { periodo: 'Em andamento', titulo: 'Formação em psicanálise', texto: 'Formação psicanalítica em curso, aprofundando a escuta clínica.' },
-  { periodo: '2011 até hoje', titulo: 'Psicólogo clínico em consultório particular', texto: 'Psicoterapia individual, de casal e familiar, psicoterapia breve, grupos terapêuticos, orientação vocacional e avaliação psicológica, em Campo Grande e online.' },
+  { periodo: '2011 até hoje', titulo: 'Psicólogo clínico em consultório particular', texto: 'Psicoterapia individual, de casal e familiar, para adolescentes e adultos, em Campo Grande e online.' },
   { periodo: '2014 a 2018', titulo: 'Clínica Logus', texto: 'Psicólogo clínico com psicoterapia breve, terapia cognitivo-comportamental e terapia narrativa, atendendo indivíduos, casais e famílias.' },
   { periodo: '2012 a 2020', titulo: 'Instituto KMC, voluntário', texto: 'Atendimento a famílias em situação de risco e violência encaminhadas por Fórum, Ministério Público, CREAS, CRAS e Conselho Tutelar, com terapia narrativa individual, de casal, familiar e em grupo.' },
   { periodo: '2013 a 2014', titulo: 'Pestalozzi/MS', texto: 'Psicólogo educacional na equipe de orientação escolar.' },
@@ -26,7 +26,7 @@ const pessoa = {
     jobTitle: 'Psicólogo Clínico',
     identifier: SITE.crp,
     alumniOf: { '@type': 'CollegeOrUniversity', name: 'Universidade Católica Dom Bosco' },
-    knowsAbout: ['Terapia cognitivo-comportamental', 'Terapia narrativa', 'Terapia de casal', 'Terapia familiar'],
+    knowsAbout: ['Psicoterapia de orientação psicanalítica', 'Terapia de casal', 'Terapia familiar', 'Psicoterapia para adolescentes'],
     workLocation: { '@type': 'Place', address: `${SITE.endereco}, ${SITE.bairro}, ${SITE.cidade}/${SITE.uf}` },
     sameAs: [SITE.linkedin],
   },
@@ -34,7 +34,7 @@ const pessoa = {
 ---
 <Base
   seoTitle="Marcel Paulino, Psicólogo Clínico em Campo Grande (MS)"
-  description="Conheça Marcel Paulino, psicólogo clínico (CRP 14/05302-8) formado pela UCDB, atendendo em Campo Grande desde 2011 com TCC e terapia narrativa."
+  description="Conheça Marcel Paulino, psicólogo clínico (CRP 14/05302-8) formado pela UCDB, psicanalista em formação, atendendo em Campo Grande há mais de 15 anos."
   schema={[pessoa, breadcrumbSchema(Astro.site!, [{ nome: 'Sobre', path: '/sobre/' }])]}
 >
   <section class="page-hero">
@@ -45,12 +45,12 @@ const pessoa = {
         </nav>
         <h1>Marcel Paulino, psicólogo clínico em Campo Grande</h1>
         <p class="lead">
-          Psicólogo clínico formado pela UCDB e psicanalista em formação. Atendo desde 2011
+          Psicólogo clínico formado pela UCDB e psicanalista em formação. Há mais de 15 anos atendo
           adolescentes, adultos, casais e famílias. {SITE.crp}.
         </p>
       </div>
       <figure class="sobre-hero__foto">
-        <Image src={fotoMontanha} alt="Homem sentado numa encosta de pedras vulcânicas, com uma montanha nevada ao fundo" widths={[360, 640]} sizes="(min-width: 900px) 360px, 80vw" loading="eager" />
+        <Image src={fotoMontanha} alt="Marcel Paulino sentado diante de uma montanha nevada" widths={[360, 640]} sizes="(min-width: 900px) 360px, 80vw" loading="eager" />
       </figure>
     </div>
   </section>
@@ -78,13 +78,10 @@ const pessoa = {
           Atualmente estou em formação psicanalítica. Esse percurso aprofunda a escuta que sempre
           orientou meu trabalho: um espaço seguro e acolhedor, onde você possa se expressar pela fala.
         </p>
-        <h3>Como trabalho</h3>
+        <h3>Como funciona o atendimento</h3>
         <p>
-          Uso a <strong>terapia cognitivo-comportamental</strong>, uma abordagem baseada em evidências
-          que ajuda a identificar pensamentos e padrões de comportamento que fazem mal e a construir
-          estratégias práticas. E a <strong>terapia narrativa</strong>, que olha para as histórias que
-          contamos sobre nós mesmos, separa a pessoa do problema e abre espaço para outras versões da
-          própria história.
+          As sessões têm 50 minutos e acontecem uma ou duas vezes por semana, presenciais no
+          Jardim Bela Vista ou online. {SITE.reembolso}.
         </p>
         <h3>Atendimento inclusivo</h3>
         <p>

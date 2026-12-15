@@ -10,7 +10,7 @@ export const PAGINAS: Record<string, { nome: string; resumo: string }> = {
   },
   'psicologo-online': {
     nome: 'Psicólogo online',
-    resumo: 'Sessões por vídeo de segunda a sábado, com TCC e terapia narrativa, para qualquer cidade.',
+    resumo: 'Sessões por vídeo de segunda a sábado, com escuta psicanalítica, para qualquer cidade.',
   },
   'psicologo-ansiedade-campo-grande': {
     nome: 'Ansiedade',
@@ -22,19 +22,11 @@ export const PAGINAS: Record<string, { nome: string; resumo: string }> = {
   },
   'psicologo-adolescentes-campo-grande': {
     nome: 'Adolescentes',
-    resumo: 'Escuta para adolescentes e orientação para pais e responsáveis.',
+    resumo: 'Escuta para adolescentes a partir de 14 anos e orientação para pais e responsáveis.',
   },
   'terapia-familiar-campo-grande': {
     nome: 'Terapia familiar',
     resumo: 'Para famílias que querem conviver melhor e atravessar juntas um momento difícil.',
-  },
-  'orientacao-vocacional-campo-grande': {
-    nome: 'Orientação vocacional',
-    resumo: 'Escolha de curso, mudança de carreira e recomeços profissionais.',
-  },
-  'avaliacao-psicologica-campo-grande': {
-    nome: 'Avaliação psicológica',
-    resumo: 'Testes psicológicos e avaliação de candidatos para empresas.',
   },
 };
 

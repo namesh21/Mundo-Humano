@@ -1,11 +1,11 @@
 ---
-seoTitle: "Psicólogo Online com TCC e Terapia Narrativa | Marcel Paulino"
-description: "Psicólogo online (CRP 14/05302-8): sessões por vídeo com TCC e terapia narrativa, de segunda a sábado, para qualquer cidade do Brasil. Agende."
-h1: "Psicólogo online com TCC e terapia narrativa"
+seoTitle: "Psicólogo Online com Escuta Psicanalítica | Marcel Paulino"
+description: "Psicólogo online (CRP 14/05302-8): psicoterapia por vídeo com escuta psicanalítica, de segunda a sábado, para qualquer cidade do Brasil. Agende."
+h1: "Psicólogo online com escuta psicanalítica"
 migalha: "Psicólogo online"
 servico: "Psicoterapia online"
 areaServed: brasil
-lead: "Sessões por vídeo de segunda a sábado, com o mesmo cuidado e o mesmo sigilo do consultório. Para quem mora longe de Campo Grande, tem a rotina corrida ou simplesmente se sente mais à vontade em casa."
+lead: "Sessões por vídeo de segunda a sábado, com o mesmo cuidado e o mesmo sigilo do consultório. Para quem mora longe de Campo Grande, tem a rotina corrida ou se sente mais à vontade falando de casa."
 sinaisTitulo: "A terapia online costuma funcionar bem para quem"
 sinais:
   - "Mora em outra cidade ou fora do Brasil e quer atendimento em português"
@@ -16,15 +16,15 @@ sinais:
   - "Já faz terapia presencial e precisa de algumas sessões a distância"
 faq:
   - p: "A terapia online funciona tão bem quanto a presencial?"
-    r: "Para a maioria das pessoas e das questões, sim. O que sustenta a terapia é a relação de confiança e o trabalho feito em conjunto, e isso acontece bem por vídeo. Na primeira conversa avaliamos juntos se o formato online faz sentido para o seu caso."
+    r: "Para a maioria das pessoas, sim. O que sustenta a terapia é a escuta e a relação de confiança, e isso acontece bem por vídeo. Na primeira conversa avaliamos juntos se o formato online faz sentido para você."
   - p: "O atendimento psicológico online é permitido?"
     r: "Sim. O atendimento psicológico por meios digitais é regulamentado pelo Conselho Federal de Psicologia e segue as mesmas regras éticas do presencial, incluindo o sigilo."
-  - p: "Que plataforma é usada nas sessões?"
-    r: "As sessões são por chamada de vídeo. O link e as orientações são combinados no agendamento. Você precisa de um celular ou computador com câmera, fone de ouvido e um lugar reservado."
+  - p: "Como são as sessões?"
+    r: "Sessões de 50 minutos por chamada de vídeo, uma ou duas vezes por semana. Você precisa de um celular ou computador com câmera, fone de ouvido e um lugar reservado."
   - p: "Atende pessoas de outras cidades e do exterior?"
     r: "Sim. O atendimento online é para qualquer cidade, inclusive para brasileiros que moram fora do país, sempre em português."
-  - p: "Qual o valor da sessão online?"
-    r: "Os valores e os horários livres ficam na agenda online. As formas de pagamento são dinheiro, Pix e cartão de crédito ou débito."
+  - p: "Atende por convênio?"
+    r: "Não atendo por convênio, mas emito recibo para você pedir reembolso ao seu plano de saúde. Os valores e os horários livres ficam na agenda online."
 relacionados:
   - psicologo-ansiedade-campo-grande
   - terapia-de-casal-campo-grande
@@ -33,16 +33,15 @@ relacionados:
 
 ## Como funciona a terapia online
 
-O funcionamento é o mesmo do consultório. Você escolhe um horário na agenda online, recebe as orientações de acesso e, no horário marcado, entramos na chamada de vídeo. As sessões acontecem de **segunda a sábado** e seguem um ritmo combinado entre nós, normalmente semanal.
+O funcionamento é o mesmo do consultório. Você escolhe um horário na agenda online, recebe as orientações de acesso e, no horário marcado, entramos na chamada de vídeo. As sessões têm **50 minutos**, acontecem **uma ou duas vezes por semana** e estão disponíveis de **segunda a sábado**.
 
-Na primeira sessão, você conta o que te trouxe, no seu tempo, e eu explico como trabalho. A partir daí definimos juntos os objetivos, que vamos revendo pelo caminho.
+Na primeira sessão, você fala do que te trouxe, no seu tempo. Não é preciso chegar com nada organizado: é justamente falando que as coisas começam a ganhar forma.
 
-## Abordagem: TCC e terapia narrativa
+## Uma escuta de orientação psicanalítica
 
-Trabalho com duas abordagens que se complementam bem no formato online:
+Meu trabalho é orientado pela escuta psicanalítica, e atualmente estou em formação em psicanálise. Na prática, isso significa que a sessão é um espaço para você falar livremente, sem roteiro e sem julgamento. Em vez de receitas prontas, a proposta é escutar com atenção o que você diz, e também o que se repete, o que escapa e o que é difícil de dizer.
 
-- **Terapia cognitivo-comportamental (TCC):** baseada em evidências, ajuda a identificar pensamentos e padrões de comportamento que fazem mal e a construir estratégias práticas para o dia a dia. Funciona bem a distância porque envolve exercícios e combinados que você leva para a rotina.
-- **Terapia narrativa:** olha para as histórias que você conta sobre si e que contaram sobre você. A ideia central é separar a pessoa do problema, o que abre espaço para outras formas de se ver.
+Muitas vezes, o que traz alguém à terapia é um sintoma: a ansiedade, a tristeza, um conflito que não se resolve. A escuta ajuda a entender o que esse sintoma diz sobre a sua história, e é a partir desse entendimento que algo pode mudar.
 
 ## Como se preparar para a sessão
 
@@ -51,11 +50,11 @@ Pequenos cuidados fazem diferença na terapia online:
 - Escolha um lugar onde ninguém vá ouvir a conversa. Se não houver, o carro estacionado ou um fone com microfone já ajudam.
 - Teste a conexão e a câmera alguns minutos antes.
 - Deixe o celular no silencioso e, se possível, use o computador.
-- Tenha água por perto e reserve alguns minutos depois da sessão para você.
+- Reserve alguns minutos depois da sessão para você.
 
 ## Quem pode fazer terapia online
 
-Atendo online **adolescentes, adultos e casais** em qualquer cidade do Brasil e brasileiros no exterior. Quem mora em Campo Grande pode alternar entre sessões presenciais no consultório do Jardim Bela Vista e sessões online, conforme a semana permitir.
+Atendo online **adolescentes a partir de 14 anos, adultos e casais**, em qualquer cidade do Brasil e brasileiros no exterior. Quem mora em Campo Grande pode alternar entre sessões presenciais no consultório do Jardim Bela Vista e sessões online, conforme a semana permitir.
 
 Para casais em cidades diferentes, a [terapia de casal](/terapia-de-casal-campo-grande/) online também é uma possibilidade. E o atendimento é sempre [inclusivo e afirmativo](/psicologo-lgbt-campo-grande/), para pessoas de qualquer identidade de gênero e orientação sexual.
 

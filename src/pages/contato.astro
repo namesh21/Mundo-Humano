@@ -54,6 +54,7 @@ import { breadcrumbSchema } from '../seo';
           <p>
             WhatsApp e telefone: <a href={whatsappLink()} target="_blank" rel="noopener">{telefoneFormatado()}</a><br />
             E-mail: <a href={`mailto:${SITE.email}`}>{SITE.email}</a><br />
+            Instagram: <a href={SITE.instagram} target="_blank" rel="noopener">@marcel.paulino.psicologo</a><br />
             Agenda: <a href={SITE.agenda} target="_blank" rel="noopener" class="quebra">{SITE.agenda.replace('https://', '')}</a>
           </p>
         </div>
@@ -61,8 +62,9 @@ import { breadcrumbSchema } from '../seo';
       <div class="contato__item">
         <Icone nome="cartao" />
         <div>
-          <h2>Pagamento</h2>
+          <h2>Pagamento e sessões</h2>
           <p>{SITE.pagamento}. Os valores das sessões estão na agenda online.</p>
+          <p>{SITE.reembolso}. {SITE.sessao}.</p>
         </div>
       </div>
     </div>

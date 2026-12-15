@@ -40,9 +40,9 @@ As sessões reúnem os membros que fazem sentido para aquela situação. Meu pap
 
 Atuei de 2012 a 2020 como psicólogo voluntário no **Instituto KMC**, atendendo famílias em situação de risco e violência encaminhadas pelo Fórum, Ministério Público, CREAS, CRAS e Conselho Tutelar. Também atendi famílias na Clínica Logus. Essa experiência me ensinou que toda família tem recursos, mesmo nos momentos mais difíceis.
 
-## Terapia narrativa com famílias
+## Uma escuta para a família
 
-A terapia narrativa é muito usada com famílias. Uma ideia central é tirar o problema de dentro das pessoas: em vez de "o filho é rebelde" ou "a mãe é controladora", a família passa a olhar para o conflito como algo que atrapalha todo mundo, e que pode ser enfrentado em conjunto. Isso diminui a culpa e abre espaço para conversas que antes não aconteciam.
+Meu trabalho é orientado pela escuta psicanalítica, e estou em formação em psicanálise. Com famílias, essa escuta procura o que se diz e o que não se diz entre as pessoas: os lugares que cada um ocupa, as expectativas que atravessam gerações, os assuntos que ninguém toca. Quando o conflito deixa de ser procurado em um culpado e passa a ser entendido como algo que envolve todos, aparece espaço para conversas que antes não aconteciam.
 
 ## Famílias de todos os formatos
 
@@ -52,4 +52,4 @@ Quando a questão está mais concentrada no casal, a [terapia de casal](/terapia
 
 ## Presencial e online
 
-Sessões no consultório do **Jardim Bela Vista, em Campo Grande**, e [online](/psicologo-online/), o que facilita a participação de familiares que moram em outras cidades.
+Sessões de 50 minutos no consultório do **Jardim Bela Vista, em Campo Grande**, e [online](/psicologo-online/), o que facilita a participação de familiares que moram em outras cidades.

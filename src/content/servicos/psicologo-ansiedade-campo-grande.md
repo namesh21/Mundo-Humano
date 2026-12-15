@@ -1,10 +1,10 @@
 ---
 seoTitle: "Psicólogo para Ansiedade em Campo Grande (MS) | Marcel Paulino"
-description: "Terapia para ansiedade em Campo Grande/MS com o psicólogo Marcel Paulino (CRP 14/05302-8). TCC e terapia narrativa, presencial e online."
+description: "Terapia para ansiedade em Campo Grande/MS com o psicólogo Marcel Paulino (CRP 14/05302-8). Escuta psicanalítica, presencial e online."
 h1: "Psicólogo para ansiedade em Campo Grande"
 migalha: "Ansiedade"
 servico: "Psicoterapia para ansiedade"
-lead: "Quando a cabeça não desliga, o corpo fica em alerta e a preocupação começa a decidir por você, a terapia ajuda a entender o que está acontecendo e a construir outras formas de lidar com isso."
+lead: "Quando a cabeça não desliga, o corpo fica em alerta e a preocupação começa a decidir por você, falar sobre isso com alguém ajuda. A terapia é um espaço para entender de onde vem essa angústia e o que ela diz sobre a sua história."
 sinaisTitulo: "Sinais de que a ansiedade está pesando"
 sinaisIntro: "Sentir ansiedade faz parte da vida. Vale procurar ajuda quando ela passa a ocupar espaço demais, por exemplo quando:"
 sinais:
@@ -15,14 +15,14 @@ sinais:
   - "Situações sociais geram um desconforto que parece desproporcional"
   - "A irritação e o cansaço viraram rotina"
 faq:
-  - p: "Ansiedade tem tratamento?"
-    r: "Sim. A psicoterapia, em especial a terapia cognitivo-comportamental, é uma das abordagens mais estudadas para ansiedade. Em alguns casos, o acompanhamento com um psiquiatra também é indicado, e podemos conversar sobre isso."
-  - p: "Quanto tempo dura a terapia para ansiedade?"
-    r: "Varia de pessoa para pessoa. Os objetivos são definidos em conjunto nas primeiras sessões e revistos ao longo do processo, sem promessa de prazo."
+  - p: "A psicoterapia ajuda com a ansiedade?"
+    r: "Sim. A psicoterapia é uma das formas de cuidado da ansiedade. Em alguns casos, o acompanhamento com um psiquiatra também é indicado, e podemos conversar sobre isso."
+  - p: "Quanto tempo dura a terapia?"
+    r: "Não há um prazo fixo: depende de cada pessoa e do que a trouxe. As sessões têm 50 minutos, uma ou duas vezes por semana, e vamos avaliando juntos como o processo caminha."
   - p: "Preciso ter um diagnóstico para começar?"
     r: "Não. Você pode procurar terapia só porque a ansiedade está atrapalhando a sua vida. Entender o que está acontecendo faz parte do trabalho."
   - p: "A terapia para ansiedade pode ser online?"
-    r: "Sim. O atendimento online de segunda a sábado funciona bem para ansiedade e pode ser alternado com sessões presenciais em Campo Grande."
+    r: "Sim. O atendimento online de segunda a sábado pode ser alternado com sessões presenciais em Campo Grande."
   - p: "E se eu tiver uma crise de ansiedade agora?"
     r: "Se a crise for intensa ou houver risco, ligue para o CVV no 188 (24 horas, gratuito) ou para o SAMU no 192, ou procure um pronto atendimento."
 relacionados:
@@ -31,27 +31,29 @@ relacionados:
   - psicologo-adolescentes-campo-grande
 ---
 
-## Como a terapia ajuda com a ansiedade
+## A ansiedade como sinal
 
-A ansiedade costuma se alimentar de um ciclo: um pensamento de ameaça ("e se der errado?"), uma reação do corpo (coração acelerado, tensão) e um comportamento de proteção (evitar, checar, controlar). No curto prazo, evitar alivia. No longo prazo, o mundo vai ficando menor.
+É comum querer se livrar da ansiedade o mais rápido possível, e isso é compreensível: ela incomoda, cansa e tira o sono. Mas a ansiedade também é um sinal. Ela costuma aparecer quando algo da nossa vida pede atenção: uma exigência que pesa demais, um conflito que não foi dito, uma decisão adiada, uma perda que ainda não encontrou lugar.
 
-Na terapia, olhamos com calma para esse ciclo na sua vida real: o que dispara a ansiedade, o que você pensa nessa hora, o que faz em seguida e o que isso custa. A partir daí, construímos juntos formas diferentes de responder.
+Na terapia, em vez de tratar a ansiedade apenas como algo a eliminar, procuramos escutar o que ela diz.
 
-## Terapia cognitivo-comportamental para ansiedade
+## Como a escuta psicanalítica trabalha a ansiedade
 
-A TCC é uma das abordagens com mais evidências científicas no tratamento da ansiedade. No dia a dia do consultório, isso significa:
+Meu trabalho é orientado pela escuta psicanalítica, e estou em formação em psicanálise. Nas sessões, você fala livremente, sem roteiro. Aos poucos, o que parecia uma angústia sem motivo começa a se ligar a situações, relações e histórias da sua vida.
 
-- **Entender os pensamentos automáticos** que aparecem nas situações difíceis e testar se eles se sustentam.
-- **Aprender a lidar com o corpo em alerta**, com técnicas de respiração e de regulação que você pode usar fora da sessão.
-- **Voltar aos poucos ao que foi sendo evitado**, num ritmo combinado e respeitando os seus limites.
-- **Reduzir a autocobrança**, que muitas vezes está na raiz da preocupação constante.
+Nesse processo, alguns movimentos costumam aparecer:
 
-## Terapia narrativa: você não é a sua ansiedade
+- **Dar palavras ao que está no corpo.** Muito do que aparece como aperto no peito ou insônia ainda não encontrou forma de ser dito.
+- **Perceber o que se repete.** As mesmas situações que disparam a ansiedade, os mesmos medos, as mesmas cobranças.
+- **Entender a autoexigência.** Muitas vezes, a preocupação constante vem de uma régua impossível de alcançar, e vale perguntar de onde ela veio.
+- **Abrir espaço para outras respostas,** a partir do que você descobre sobre si mesmo.
 
-Muita gente chega dizendo "eu sou ansioso", como se fosse um traço fixo. A terapia narrativa propõe outra forma de olhar: a ansiedade é algo que aparece na sua vida, e não quem você é. Separar a pessoa do problema ajuda a perceber os momentos em que a ansiedade não manda, e a fortalecer o que já funciona.
+## Trabalho em conjunto com o médico
+
+Quando a ansiedade está muito intensa, o acompanhamento psiquiátrico pode ser indicado junto com a psicoterapia. Se eu perceber que uma avaliação médica pode ajudar, converso com você sobre isso.
 
 ## Atendimento em Campo Grande e online
 
 As sessões presenciais acontecem no consultório do **Jardim Bela Vista**, às terças, quintas, sextas e sábados. O atendimento online é de segunda a sábado, para quem prefere ou precisa da [terapia online](/psicologo-online/).
 
-Atendo adultos e também [adolescentes](/psicologo-adolescentes-campo-grande/), com orientação aos responsáveis quando necessário. Quando a ansiedade vem junto com desânimo e perda de energia, a [terapia para depressão](/psicologo-depressao-campo-grande/) pode ajudar a entender a relação entre as duas coisas.
+Atendo adultos e também [adolescentes a partir de 14 anos](/psicologo-adolescentes-campo-grande/), com orientação aos responsáveis quando necessário. Quando a ansiedade vem junto com desânimo e perda de energia, a [terapia para depressão](/psicologo-depressao-campo-grande/) explica como as duas coisas costumam se misturar.

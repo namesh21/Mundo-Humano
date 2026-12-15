@@ -3,7 +3,7 @@ export const SITE = {
   marca: 'Mundo Humano',
   slogan: 'Psicólogo em Campo Grande',
   descricao:
-    'Psicólogo em Campo Grande/MS, Marcel Paulino (CRP 14/05302-8): terapia individual, de casal e familiar e atendimento inclusivo LGBTQIA+. Presencial e online.',
+    'Psicólogo em Campo Grande/MS, Marcel Paulino (CRP 14/05302-8): psicoterapia para adolescentes, adultos, casais e famílias. Presencial e online.',
   profissional: 'Marcel Paulino',
   crp: 'CRP 14/05302-8',
   cidade: 'Campo Grande',
@@ -12,6 +12,9 @@ export const SITE = {
   bairro: 'Jardim Bela Vista',
   mapa: 'https://maps.app.goo.gl/ABQ4mcwYxtmeH3Lw6',
   email: 'mlpaulino@gmail.com',
+  instagram: 'https://www.instagram.com/marcel.paulino.psicologo',
+  sessao: 'Sessões de 50 minutos, uma ou duas vezes por semana',
+  reembolso: 'Não atendo por convênio, mas emito recibo para você pedir reembolso ao seu plano de saúde',
   linkedin: 'https://www.linkedin.com/in/marcel-paulino-033b62b4',
   // Somente números, com DDI e DDD
   whatsapp: '5567981671304',
