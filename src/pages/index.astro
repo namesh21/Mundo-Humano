@@ -3,248 +3,211 @@ import Base from '../layouts/Base.astro';
 import { Image } from 'astro:assets';
 import { SITE, whatsappLink, telefoneFormatado } from '../config';
 import { getCollection } from 'astro:content';
-import foto from '../assets/marcel-paulino.webp';
+import fotoHero from '../assets/foto-montanha.jpg';
+import fotoSobre from '../assets/marcel-paulino.webp';
 import Faq from '../components/Faq.astro';
 import CtaAgenda from '../components/CtaAgenda.astro';
+import Icone from '../components/Icone.astro';
 import { faqSchema } from '../seo';
 
 const posts = (await getCollection('blog', ({ data }) => !data.rascunho))
   .sort((a, b) => b.data.data.valueOf() - a.data.data.valueOf())
   .slice(0, 3);
 
-// Hero: rótulos que a pessoa carrega e como a terapia narrativa os reescreve.
-const rotulos = [
-  { rotulo: 'o problema', reescrita: 'O problema é o problema. Você não é.' },
-  { rotulo: 'demais', reescrita: 'Disseram que você era demais. Talvez a régua é que estivesse errada.' },
-  { rotulo: 'difícil', reescrita: 'Algumas coisas estão difíceis. Isso é diferente de ser difícil.' },
-  { rotulo: 'frágil', reescrita: 'Sentir muito não é fraqueza. É informação sobre o que importa para você.' },
-  { rotulo: 'um fracasso', reescrita: 'Um plano não deu certo. É um capítulo, não o livro inteiro.' },
+const fatos = [
+  'Presencial no Jardim Bela Vista',
+  'Online de segunda a sábado',
+  'Adolescentes, adultos, casais e famílias',
+  'TCC e terapia narrativa',
 ];
 
-const temas = [
-  { titulo: 'Ansiedade e estresse', texto: 'Quando a cabeça não desliga, o corpo cobra e a rotina pesa mais do que deveria.' },
-  { titulo: 'Relações e conflitos', texto: 'Casais, famílias e vínculos em que as mesmas brigas e silêncios se repetem.' },
-  { titulo: 'Identidade e autoaceitação', texto: 'Gênero, sexualidade, autoestima e o direito de existir sem se explicar.' },
-  { titulo: 'Transições e decisões', texto: 'Perdas, separações, mudanças de carreira e escolhas que não dá para adiar.' },
+const momentos = [
+  'A ansiedade não te deixa descansar, nem quando está tudo bem',
+  'Você anda sem energia e as coisas perderam a graça',
+  'As brigas no relacionamento são sempre sobre a mesma coisa',
+  'Está difícil ser quem você é em casa, no trabalho ou na família',
+  'Uma perda, separação ou mudança mexeu mais do que você esperava',
+  'Você se cobra demais e nunca acha que é suficiente',
 ];
 
-const atendimentos = [
-  { titulo: 'Psicoterapia individual', texto: 'Adultos e adolescentes, presencial ou online.' },
-  { titulo: 'Terapia de casal', texto: 'Casais de todas as formações, em qualquer fase da relação.', link: '/terapia-de-casal-campo-grande/' },
-  { titulo: 'Terapia inclusiva e LGBTQIA+', texto: 'Nome, pronomes e história respeitados desde o primeiro contato.', link: '/psicologo-lgbt-campo-grande/' },
+const principais = [
+  {
+    titulo: 'Psicoterapia individual',
+    texto: 'Para adolescentes e adultos que querem entender o que sentem, lidar com a ansiedade, a tristeza ou a autocobrança e mudar o que não serve mais.',
+    link: '#como-funciona',
+    linkTexto: 'Como funciona',
+  },
+  {
+    titulo: 'Terapia de casal',
+    texto: 'Para casais de qualquer formação olharem juntos para a comunicação, os conflitos que se repetem e as decisões difíceis.',
+    link: '/terapia-de-casal-campo-grande/',
+    linkTexto: 'Saiba mais sobre terapia de casal',
+  },
+  {
+    titulo: 'Terapia inclusiva e LGBTQIA+',
+    texto: 'Atendimento afirmativo: seu nome, seus pronomes e sua história respeitados. Identidade e orientação nunca são tratadas como algo a corrigir.',
+    link: '/psicologo-lgbt-campo-grande/',
+    linkTexto: 'Saiba mais sobre o atendimento inclusivo',
+  },
+];
+
+const outros = [
   { titulo: 'Terapia familiar', texto: 'Para conviver melhor e atravessar juntos um momento difícil.' },
-  { titulo: 'Aconselhamento breve', texto: 'Acompanhamento curto e focado para momentos de crise.' },
+  { titulo: 'Aconselhamento breve', texto: 'Acompanhamento curto e focado em momentos de crise.' },
   { titulo: 'Grupo terapêutico', texto: 'Grupos conduzidos com terapia narrativa.' },
-  { titulo: 'Orientação vocacional e profissional', texto: 'Escolher um curso, mudar de carreira, repensar o trabalho.' },
-  { titulo: 'Avaliação psicológica', texto: 'Testes psicológicos e avaliação de candidatos para empresas.' },
+  { titulo: 'Orientação vocacional', texto: 'Escolha de curso, mudança de carreira, recomeços.' },
+  { titulo: 'Avaliação psicológica', texto: 'Testes e avaliação de candidatos para empresas.' },
 ];
 
 const trajetoria = [
-  { periodo: '2011 até hoje', titulo: 'Consultório particular, Campo Grande' },
+  { periodo: '2011 até hoje', titulo: 'Consultório particular em Campo Grande' },
   { periodo: '2014 a 2018', titulo: 'Clínica Logus: psicoterapia breve, TCC e terapia narrativa' },
-  { periodo: '2013 a 2014', titulo: 'Pestalozzi/MS: psicólogo educacional' },
   { periodo: '2012 a 2020', titulo: 'Instituto KMC: voluntário com famílias em situação de risco' },
-  { periodo: '2006 a 2011', titulo: 'Graduação em Psicologia, UCDB' },
+  { periodo: '2013 a 2014', titulo: 'Pestalozzi/MS: psicólogo educacional' },
+  { periodo: '2006 a 2011', titulo: 'Graduação em Psicologia pela UCDB' },
 ];
 
 const passos = [
-  { titulo: 'Primeiro contato', texto: 'Pela agenda online você vê os horários livres e os valores. Se tiver dúvidas antes, pode chamar no WhatsApp.' },
-  { titulo: 'Primeira sessão', texto: 'Entendemos juntos o que te trouxe, o contexto e o que você espera da terapia. Eu explico como trabalho.' },
-  { titulo: 'O processo', texto: 'Os objetivos são construídos em conjunto e revistos pelo caminho, respeitando o seu ritmo.' },
+  { titulo: 'Escolha um horário', texto: 'Na agenda online você vê os horários livres e os valores, e marca direto. Se tiver dúvida antes, me chama no WhatsApp.' },
+  { titulo: 'Primeira sessão', texto: 'Você conta o que te trouxe, no seu tempo. Eu explico como trabalho e definimos juntos por onde começar.' },
+  { titulo: 'Acompanhamento', texto: 'Sessões presenciais ou online, com objetivos combinados entre nós e revistos pelo caminho.' },
 ];
 
 const faq = [
   { p: 'Como faço para agendar?', r: 'Pela agenda online você vê os horários livres, os valores e agenda direto. Se tiver dúvidas antes, é só chamar no WhatsApp.' },
   { p: 'O atendimento é presencial ou online?', r: 'Os dois. Presencial no consultório do Jardim Bela Vista, em Campo Grande, às terças, quintas, sextas e sábados. Online de segunda a sábado, para qualquer cidade.' },
-  { p: 'Como funciona a primeira sessão?', r: 'É uma conversa para entender o que te traz e o seu contexto. Não é preciso chegar com nada organizado. Ao final, combinamos juntos os próximos passos.' },
-  { p: 'Como funciona a confidencialidade?', r: 'O sigilo é um dever ético do psicólogo, previsto no Código de Ética Profissional. As exceções são raras, previstas em lei, e sempre conversadas com você.' },
+  { p: 'Como funciona a primeira sessão?', r: 'É uma conversa para entender o que te traz e o seu contexto. Não precisa chegar com nada organizado. Ao final, combinamos juntos os próximos passos.' },
+  { p: 'O que eu falar fica entre nós?', r: 'Sim. O sigilo é um dever ético do psicólogo, previsto no Código de Ética Profissional. As exceções são raras, previstas em lei, e sempre conversadas com você.' },
   { p: 'Quais são as formas de pagamento?', r: 'Dinheiro, Pix e cartão de crédito ou débito. Os valores das sessões ficam na agenda online.' },
-  { p: 'Preciso estar em crise para começar?', r: 'Não. Muita gente procura terapia para se conhecer melhor, atravessar uma mudança ou entender padrões que se repetem. Você não precisa ter todas as respostas para começar.' },
+  { p: 'Preciso estar em crise para começar?', r: 'Não. Muita gente procura terapia para se conhecer melhor, atravessar uma mudança ou entender padrões que se repetem.' },
 ];
 ---
 <Base schema={[faqSchema(faq)]}>
   <!-- HERO -->
-  <section class="hero" aria-labelledby="titulo">
+  <section class="hero">
     <div class="wrap hero__grid">
       <div class="hero__texto">
-        <h1 id="titulo">
-          <span class="hero__id">Marcel Paulino, psicólogo em Campo Grande</span>
-          <span class="hero__titulo">Você não precisa ter todas as respostas para começar.</span>
-        </h1>
+        <h1>Psicólogo em Campo Grande <span class="h1-sub">presencial e online</span></h1>
         <p class="lead">
-          Psicoterapia individual, de casal e familiar, com terapia narrativa e TCC. Presencial no
-          Jardim Bela Vista e online. Um espaço para pensar com clareza, sem julgamento.
+          Sou Marcel Paulino, psicólogo clínico desde 2011. Atendo adolescentes, adultos, casais e
+          famílias com terapia cognitivo-comportamental e terapia narrativa, num espaço sem julgamento.
         </p>
         <div class="hero__ctas">
-          <a class="btn btn--primary" href={SITE.agenda} target="_blank" rel="noopener">Agendar consulta</a>
-          <a class="link-sec" href="#abordagem">Conheça a abordagem</a>
+          <a class="btn btn--primary" href={SITE.agenda} target="_blank" rel="noopener"><Icone nome="agenda" />Agendar consulta</a>
+          <a class="btn btn--contorno" href={whatsappLink()} target="_blank" rel="noopener"><Icone nome="whatsapp" />Conversar no WhatsApp</a>
         </div>
-        <ul class="hero__sinais">
-          <li>Sigilo profissional</li>
-          <li>Presencial e online</li>
-          <li>{SITE.crp}</li>
+        <ul class="hero__fatos">
+          {fatos.map((f) => <li>{f}</li>)}
         </ul>
       </div>
-      <div class="hero__arte" aria-hidden="true">
-        <svg viewBox="0 0 420 460" fill="none">
-          <path d="M40 230C40 120 120 30 210 30s170 90 170 200v190H40V230Z" fill="#e3ebf2" />
-          <circle cx="176" cy="236" r="92" fill="#5b8bb7" opacity="0.9" />
-          <circle cx="256" cy="284" r="92" fill="#ede6da" style="mix-blend-mode: multiply" />
-          <circle cx="210" cy="230" r="138" stroke="#2f5f8a" stroke-width="1.2" stroke-dasharray="1 9" stroke-linecap="round" />
-          <path d="M60 392c50-26 96 16 150-6s104-34 150-10" stroke="#2a2622" stroke-width="1.4" stroke-linecap="round" />
-          <circle cx="330" cy="104" r="9" fill="#5b8bb7" />
-        </svg>
+      <div class="hero__foto">
+        <span class="hero__circulo" aria-hidden="true"></span>
+        <Image
+          src={fotoHero}
+          alt="Homem sentado em uma encosta de pedras vulcânicas, olhando o horizonte, com uma montanha nevada ao fundo"
+          widths={[460, 720, 920]}
+          sizes="(min-width: 960px) 460px, 86vw"
+          loading="eager"
+          fetchpriority="high"
+        />
       </div>
     </div>
   </section>
 
-  <!-- RÓTULOS (terapia narrativa) -->
-  <section class="section section--azul rotulos-sec" aria-labelledby="rotulos-titulo">
-    <div class="wrap rotulos-sec__grid">
-      <div>
-        <p class="eyebrow">Terapia narrativa</p>
-        <h2 id="rotulos-titulo">Rótulos podem ser reescritos.</h2>
-        <p class="lead">
-          Às vezes a gente passa a se ver pelo que disseram da gente. Na terapia narrativa, a pessoa
-          não é o problema, e separar uma coisa da outra abre espaço para outra história.
-        </p>
-      </div>
-      <div class="reescrita" data-reescrita>
-        <p class="reescrita__frase">
-          Eu sou <span class="riscado" data-rotulo>{rotulos[0].rotulo}</span>.
-        </p>
-        <p class="reescrita__nova" data-nova aria-live="polite">{rotulos[0].reescrita}</p>
-        <div class="rotulos" role="group" aria-label="Escolha um rótulo para reescrever">
-          <span class="rotulos__legenda">Escolha um rótulo:</span>
-          {rotulos.map((r, i) => (
-            <button type="button" class="chip" aria-pressed={i === 0 ? 'true' : 'false'} data-i={i}>{r.rotulo}</button>
-          ))}
-        </div>
-      </div>
-    </div>
-    <script type="application/json" id="rotulos-data" set:html={JSON.stringify(rotulos)} />
-  </section>
-
-  <!-- TEMAS -->
-  <section class="temas" aria-labelledby="temas-titulo">
+  <!-- MOMENTOS -->
+  <section class="section section--areia">
     <div class="wrap">
-      <h2 id="temas-titulo" class="temas__titulo">Quando a terapia pode ajudar</h2>
-      <ul class="temas__lista">
-        {temas.map((t) => (
-          <li>
-            <h3>{t.titulo}</h3>
-            <p>{t.texto}</p>
-          </li>
-        ))}
+      <h2 class="centro">Quando procurar terapia</h2>
+      <ul class="lista-check momentos">
+        {momentos.map((m) => <li>{m}</li>)}
       </ul>
-    </div>
-  </section>
-
-  <!-- SOBRE -->
-  <section id="sobre" class="section sobre">
-    <div class="wrap sobre__grid">
-      <figure class="retrato">
-        <Image src={foto} alt="Marcel Paulino, psicólogo em Campo Grande" widths={[440, 660]} sizes="(min-width: 900px) 440px, 90vw" />
-        <figcaption>Marcel Paulino, {SITE.crp}</figcaption>
-      </figure>
-      <div class="sobre__texto">
-        <p class="eyebrow">Sobre</p>
-        <h2>Troquei a lógica dos números pela <em>subjetividade humana</em>.</h2>
-        <p class="lead">
-          Ouvir pessoas é uma paixão que vem da adolescência. Deixei três anos de Ciência da
-          Computação para cursar Psicologia na UCDB, e sou psicólogo clínico desde 2011.
-        </p>
-        <p>
-          Sou casado, pai da Lara e da Zoe, e dos pets Sexta-Feira e Thyka. No consultório, trabalho
-          com jovens, adultos, casais e famílias para que cada pessoa se reconheça especialista da
-          própria vida. Acredito na terapia como uma ferramenta de construção do ser, feita sem
-          julgamento.
-        </p>
-        <ol class="trajetoria" aria-label="Formação e trajetória">
-          {trajetoria.map((t) => (
-            <li><span>{t.periodo}</span>{t.titulo}</li>
-          ))}
-        </ol>
-        <a class="link-sec" href={SITE.linkedin} target="_blank" rel="noopener">Perfil completo no LinkedIn</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- MANIFESTO -->
-  <section class="section section--areia manifesto">
-    <div class="wrap manifesto__grid">
-      <h2>Aqui ninguém precisa <em>se explicar</em>.</h2>
-      <div>
-        <p>
-          Atendo todas as pessoas, de qualquer identidade de gênero, orientação sexual, idade ou
-          história de vida. Seu nome e seus pronomes são respeitados desde o primeiro contato, e
-          orientação ou identidade nunca são tratadas como algo a corrigir.
-        </p>
-        <a class="link-sec" href="/psicologo-lgbt-campo-grande/">Sobre o atendimento inclusivo e LGBTQIA+</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ABORDAGEM -->
-  <section id="abordagem" class="section">
-    <div class="wrap">
-      <div class="abordagem__topo">
-        <p class="eyebrow">Abordagem</p>
-        <h2>Duas lentes para a mesma história.</h2>
-      </div>
-      <div class="abordagem__cols">
-        <div>
-          <h3>Terapia narrativa</h3>
-          <p>
-            Olha para as histórias que você conta sobre si e que contaram sobre você. Separa a pessoa
-            do problema e abre espaço para reescrever o que já não te representa.
-          </p>
-        </div>
-        <div>
-          <h3>Terapia cognitivo-comportamental</h3>
-          <p>
-            Baseada em evidências, identifica pensamentos e padrões de comportamento que fazem mal e
-            constrói estratégias práticas para o dia a dia.
-          </p>
-        </div>
-        <div>
-          <h3>Escuta e vínculo</h3>
-          <p>
-            Nenhuma técnica funciona sem uma relação de confiança. Os objetivos são definidos em
-            conjunto e revistos pelo caminho, sem promessas e no seu ritmo.
-          </p>
-        </div>
-      </div>
+      <p class="momentos__fim">
+        Você não precisa estar em crise nem saber exatamente o que dizer. A primeira conversa serve para isso.
+      </p>
     </div>
   </section>
 
   <!-- ATENDIMENTOS -->
   <section id="atendimento" class="section">
-    <div class="wrap atendimentos">
-      <div>
-        <p class="eyebrow">Atendimentos</p>
-        <h2>O que eu atendo.</h2>
-        <p class="atendimentos__nota">
-          Todos os formatos também acontecem online, de segunda a sábado, conforme as normas do CFP
-          e do CRP-14/MS.
-        </p>
-      </div>
-      <ul class="indice">
-        {atendimentos.map((a) => (
-          <li class:list={['indice__item', { 'indice__item--link': a.link }]}>
-            <h3>{a.link ? <a href={a.link}>{a.titulo}</a> : a.titulo}</h3>
+    <div class="wrap">
+      <h2>Como posso te ajudar</h2>
+      <div class="cards">
+        {principais.map((a) => (
+          <article class="card">
+            <h3>{a.titulo}</h3>
             <p>{a.texto}</p>
-          </li>
+            <a class="link-sec" href={a.link}>{a.linkTexto}</a>
+          </article>
+        ))}
+      </div>
+      <ul class="outros">
+        {outros.map((o) => (
+          <li><strong>{o.titulo}.</strong> {o.texto}</li>
         ))}
       </ul>
     </div>
   </section>
 
-  <!-- COMO FUNCIONA -->
-  <section id="como-funciona" class="section">
+  <!-- FRASE -->
+  <section class="frase">
     <div class="wrap">
-      <p class="eyebrow">Como funciona</p>
-      <h2 class="passos__titulo">Começar é mais simples do que parece.</h2>
+      <blockquote>
+        <p>“Você é o especialista da sua vida. Meu papel é te ajudar nesse processo, sem julgamentos e sem dizer o que é certo ou errado.”</p>
+        <footer>Marcel Paulino</footer>
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- SOBRE -->
+  <section id="sobre" class="section">
+    <div class="wrap sobre__grid">
+      <figure class="sobre__foto">
+        <Image src={fotoSobre} alt="Marcel Paulino com a filha nos ombros" widths={[400, 640]} sizes="(min-width: 900px) 400px, 86vw" />
+      </figure>
+      <div>
+        <p class="eyebrow">Sobre mim</p>
+        <h2>Olá, sou Marcel</h2>
+        <p>
+          Sou casado, pai da Lara e da Zoe, e dos pets Sexta-Feira e Thyka. Ouvir pessoas é uma
+          paixão que vem da adolescência e que se confirmou quando decidi cursar Psicologia: deixei
+          três anos de Ciência da Computação e troquei a lógica dos números pela subjetividade humana.
+        </p>
+        <p>
+          Trabalho com <strong>terapia cognitivo-comportamental</strong>, que ajuda a identificar
+          pensamentos e padrões que fazem mal e a construir estratégias práticas, e com
+          <strong> terapia narrativa</strong>, que separa a pessoa do problema e abre espaço para
+          reescrever a própria história.
+        </p>
+        <ul class="trajetoria">
+          {trajetoria.map((t) => (
+            <li><span>{t.periodo}</span>{t.titulo}</li>
+          ))}
+        </ul>
+        <p class="sobre__crp">{SITE.crp} · <a href={SITE.linkedin} target="_blank" rel="noopener">Ver perfil no LinkedIn</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- INCLUSIVO -->
+  <section class="section section--tight">
+    <div class="wrap">
+      <div class="inclusivo">
+        <div>
+          <h2>Aqui ninguém precisa se explicar</h2>
+          <p>
+            Atendo todas as pessoas, de qualquer identidade de gênero, orientação sexual, idade ou
+            história de vida. Seu nome e seus pronomes são respeitados desde o primeiro contato.
+          </p>
+        </div>
+        <a class="btn btn--primary" href="/psicologo-lgbt-campo-grande/">Conhecer o atendimento inclusivo</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMO FUNCIONA -->
+  <section id="como-funciona" class="section section--areia">
+    <div class="wrap">
+      <h2 class="centro">Como funciona</h2>
       <ol class="passos">
         {passos.map((s, i) => (
           <li>
@@ -254,227 +217,159 @@ const faq = [
           </li>
         ))}
       </ol>
+      <div class="centro passos__cta">
+        <a class="btn btn--primary" href={SITE.agenda} target="_blank" rel="noopener"><Icone nome="agenda" />Ver horários e valores</a>
+      </div>
     </div>
   </section>
 
   <!-- ARTIGOS -->
   {posts.length > 0 && (
-    <section class="section section--areia">
+    <section class="section">
       <div class="wrap">
         <h2>Artigos</h2>
-        <ul class="indice">
+        <div class="cards">
           {posts.map((post) => (
-            <li class="indice__item indice__item--link">
+            <article class="card">
               <h3><a href={`/blog/${post.id}/`}>{post.data.titulo}</a></h3>
               <p>{post.data.resumo}</p>
-            </li>
+            </article>
           ))}
-        </ul>
+        </div>
       </div>
     </section>
   )}
 
   <!-- FAQ -->
-  <section id="duvidas" class="section section--tight">
+  <section id="duvidas" class="section">
     <div class="wrap faq">
-      <div>
-        <p class="eyebrow">Dúvidas</p>
-        <h2>Antes de começar.</h2>
-      </div>
+      <h2>Dúvidas frequentes</h2>
       <Faq itens={faq} />
     </div>
   </section>
 
   <!-- CONTATO -->
-  <section id="contato" class="section section--azul contato">
-    <div class="wrap contato__grid">
-      <div>
-        <p class="eyebrow">Contato</p>
-        <h2>Consultório no Jardim Bela Vista.</h2>
-        <p class="lead">E atendimento online para qualquer cidade.</p>
+  <section id="contato" class="section section--tight">
+    <div class="wrap">
+      <div class="contato">
+        <div class="contato__item">
+          <Icone nome="local" />
+          <div>
+            <h3>Consultório</h3>
+            <p><a href={SITE.mapa} target="_blank" rel="noopener">{SITE.endereco}<br />{SITE.bairro}, {SITE.cidade}/{SITE.uf}</a></p>
+          </div>
+        </div>
+        <div class="contato__item">
+          <Icone nome="relogio" />
+          <div>
+            <h3>Horários</h3>
+            <p>Presencial: {SITE.horarios.presencial.toLowerCase()}<br />Online: {SITE.horarios.online.toLowerCase()}<br />{SITE.horarios.domingo}</p>
+          </div>
+        </div>
+        <div class="contato__item">
+          <Icone nome="whatsapp" />
+          <div>
+            <h3>Contato</h3>
+            <p>
+              <a href={whatsappLink()} target="_blank" rel="noopener">{telefoneFormatado()}</a><br />
+              <a href={`mailto:${SITE.email}`}>{SITE.email}</a><br />
+              <a href={SITE.agenda} target="_blank" rel="noopener">Agenda online</a>
+            </p>
+          </div>
+        </div>
+        <div class="contato__item">
+          <Icone nome="cartao" />
+          <div>
+            <h3>Pagamento</h3>
+            <p>{SITE.pagamento}<br /><span class="sutil">Parceiros: {SITE.parceiros.join(' e ')}</span></p>
+          </div>
+        </div>
       </div>
-      <dl class="contato__info">
-        <div><dt>Agenda online</dt><dd><a href={SITE.agenda} target="_blank" rel="noopener" class="quebra">{SITE.agenda.replace('https://', '')}</a></dd></div>
-        <div><dt>WhatsApp e telefone</dt><dd><a href={whatsappLink()} target="_blank" rel="noopener">{telefoneFormatado()}</a></dd></div>
-        <div><dt>E-mail</dt><dd><a href={`mailto:${SITE.email}`}>{SITE.email}</a></dd></div>
-        <div>
-          <dt>Endereço</dt>
-          <dd><a href={SITE.mapa} target="_blank" rel="noopener">{SITE.endereco}<br />{SITE.bairro}, {SITE.cidade}/{SITE.uf}</a></dd>
-        </div>
-        <div>
-          <dt>Horários</dt>
-          <dd>Presencial: {SITE.horarios.presencial.toLowerCase()}<br />Online: {SITE.horarios.online.toLowerCase()}<br />{SITE.horarios.domingo}</dd>
-        </div>
-        <div><dt>Pagamento</dt><dd>{SITE.pagamento}</dd></div>
-        <div><dt>Parceiros</dt><dd>{SITE.parceiros.join(' e ')}</dd></div>
-      </dl>
     </div>
   </section>
 
   <CtaAgenda />
 </Base>
 
-<script>
-  const raiz = document.querySelector<HTMLElement>('[data-reescrita]');
-  const dados = JSON.parse(document.getElementById('rotulos-data')?.textContent || '[]') as { rotulo: string; reescrita: string }[];
-  const rotulo = raiz?.querySelector<HTMLElement>('[data-rotulo]');
-  const nova = raiz?.querySelector<HTMLElement>('[data-nova]');
-  const chips = document.querySelectorAll<HTMLButtonElement>('.chip');
-  const semMovimento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  function mostrar(i: number) {
-    if (!raiz || !rotulo || !nova || !dados[i]) return;
-    chips.forEach((c) => c.setAttribute('aria-pressed', String(Number(c.dataset.i) === i)));
-    if (semMovimento) {
-      rotulo.textContent = dados[i].rotulo;
-      nova.textContent = dados[i].reescrita;
-      raiz.classList.add('is-riscado', 'is-reescrito');
-      return;
-    }
-    raiz.classList.remove('is-riscado', 'is-reescrito');
-    window.setTimeout(() => {
-      rotulo.textContent = dados[i].rotulo;
-      nova.textContent = dados[i].reescrita;
-      window.setTimeout(() => raiz.classList.add('is-riscado'), 300);
-      window.setTimeout(() => raiz.classList.add('is-reescrito'), 950);
-    }, 220);
-  }
-
-  chips.forEach((c) => c.addEventListener('click', () => mostrar(Number(c.dataset.i))));
-  if (raiz) {
-    raiz.classList.add('js');
-    mostrar(0);
-  }
-</script>
-
 <style>
+  .centro { text-align: center; margin-inline: auto; }
+
   /* HERO */
-  .hero { padding: clamp(3.5rem, 8vw, 6.5rem) 0 clamp(4rem, 8vw, 6.5rem); }
+  .hero { padding: clamp(2.5rem, 6vw, 5rem) 0 clamp(3.5rem, 7vw, 5.5rem); }
   .hero__grid { display: grid; gap: 3rem; align-items: center; }
-  .hero h1 { margin: 0 0 1.6rem; }
-  .hero__id { display: block; font-family: var(--sans); font-size: 0.95rem; font-weight: 600; color: var(--azul); letter-spacing: 0; margin-bottom: 1.3rem; }
-  .hero__titulo { display: block; font-size: clamp(2.6rem, 6vw, 4.8rem); line-height: 1.04; letter-spacing: -0.02em; max-width: 14ch; }
-  .hero__ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; margin: 2.2rem 0 2.4rem; }
-  .hero__sinais { list-style: none; margin: 0; padding: 1.2rem 0 0; border-top: 1px solid var(--linha); display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; font-size: 0.88rem; color: var(--tinta-suave); max-width: 34rem; }
-  .hero__sinais li { padding-left: 1rem; position: relative; }
-  .hero__sinais li::before { content: ''; position: absolute; left: 0; top: 0.62em; width: 6px; height: 6px; border-radius: 50%; background: var(--azul-logo); }
-  .hero__arte { max-width: 440px; width: 100%; margin-inline: auto; }
-  @media (min-width: 960px) { .hero__grid { grid-template-columns: 1.3fr 1fr; gap: 5rem; } }
+  .hero h1 { font-size: clamp(2.4rem, 5.4vw, 4.1rem); line-height: 1.04; letter-spacing: -0.03em; font-weight: 800; max-width: 12ch; margin-bottom: 1.3rem; }
+  .h1-sub { display: block; color: var(--azul-logo); }
+  .hero__ctas { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 2rem 0 2.2rem; }
+  .hero__fatos { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.55rem 2rem; color: var(--tinta-suave); font-size: 0.97rem; }
+  .hero__fatos li::before { content: '— '; color: var(--azul-logo); }
+  @media (min-width: 560px) { .hero__fatos { grid-template-columns: 1fr 1fr; max-width: 34rem; } }
 
-  /* RÓTULOS */
-  .rotulos-sec__grid { display: grid; gap: 3rem; align-items: center; }
-  .rotulos-sec h2 { max-width: 12ch; }
-  .reescrita { background: var(--fundo); border-radius: 28px; padding: clamp(2rem, 4vw, 3rem); }
-  .reescrita__frase { font-family: var(--serif); font-variation-settings: 'SOFT' 100; font-weight: 380; font-size: clamp(2rem, 4.2vw, 3.2rem); line-height: 1.1; margin: 0; }
-  .riscado { position: relative; display: inline-block; white-space: nowrap; transition: color 0.6s; }
-  .riscado::after {
-    content: ''; position: absolute; left: -0.04em; right: -0.04em; top: 56%;
-    height: 0.07em; min-height: 2px; border-radius: 1em; background: var(--azul-logo);
-    transform: scaleX(1) rotate(-2deg); transform-origin: left center;
-  }
-  .js .riscado::after { transform: scaleX(0) rotate(-2deg); transition: transform 0.7s cubic-bezier(0.6, 0, 0.2, 1); }
-  .js.is-riscado .riscado::after { transform: scaleX(1) rotate(-2deg); }
-  .js.is-riscado .riscado { color: #9a9286; }
-  .reescrita__nova { font-family: var(--serif); font-variation-settings: 'SOFT' 100; font-style: italic; font-size: clamp(1.3rem, 2.4vw, 1.75rem); line-height: 1.3; color: var(--azul); margin: 1.1rem 0 1.8rem; min-height: 2.6em; }
-  .js .reescrita__nova { opacity: 0; transition: opacity 0.7s; }
-  .js.is-reescrito .reescrita__nova { opacity: 1; }
-  .rotulos { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; padding-top: 1.3rem; border-top: 1px solid var(--linha); }
-  .rotulos__legenda { color: var(--tinta-suave); font-size: 0.9rem; margin-right: 0.4rem; }
-  .chip {
-    min-height: 40px; padding: 0.35rem 1rem; cursor: pointer; border-radius: 999px;
-    background: transparent; border: 1px solid var(--linha); color: var(--tinta);
-    font: 500 0.95rem var(--sans); transition: background 0.2s, border-color 0.2s, color 0.2s;
-  }
-  .chip:hover { border-color: var(--azul-logo); }
-  .chip[aria-pressed='true'] { background: var(--azul); border-color: var(--azul); color: #fff; }
-  @media (min-width: 960px) { .rotulos-sec__grid { grid-template-columns: 1fr 1.15fr; gap: 5rem; } }
+  .hero__foto { position: relative; max-width: 460px; width: 100%; margin-inline: auto; padding: 1.5rem 1.5rem 0 0; }
+  .hero__circulo { position: absolute; top: 0; right: 0; width: 62%; aspect-ratio: 1; border-radius: 50%; background: var(--azul-logo); }
+  .hero__foto :global(img) { position: relative; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 999px 999px var(--raio) var(--raio); }
+  @media (min-width: 960px) { .hero__grid { grid-template-columns: 1.15fr 0.85fr; gap: 4rem; } }
 
-  /* TEMAS */
-  .temas { background: var(--fundo); padding: clamp(4rem, 8vw, 6rem) 0; border-bottom: 1px solid var(--linha); }
-  .temas__titulo { font-size: clamp(1.8rem, 3vw, 2.4rem); margin-bottom: 2.5rem; }
-  .temas__lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
-  .temas__lista li { padding: 1.5rem 0; border-top: 1px solid var(--linha); }
-  .temas__lista h3 { font-size: 1.45rem; margin-bottom: 0.5rem; }
-  .temas__lista p { margin: 0; color: var(--tinta-suave); font-size: 0.98rem; }
-  @media (min-width: 900px) {
-    .temas__lista { grid-template-columns: repeat(4, 1fr); }
-    .temas__lista li { padding: 0.4rem 2rem 0 0; border-top: 0; border-left: 1px solid var(--linha); padding-left: 1.6rem; }
-    .temas__lista li:first-child { border-left: 0; padding-left: 0; }
-  }
-
-  /* SOBRE */
-  .sobre__grid { display: grid; gap: 3.5rem; align-items: start; }
-  .retrato { margin: 0; max-width: 440px; width: 100%; }
-  .retrato :global(img) {
-    width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover;
-    filter: grayscale(1) sepia(0.12) contrast(1.02) brightness(1.04); border-radius: 220px 220px 20px 20px;
-  }
-  .retrato figcaption { margin-top: 0.8rem; font-size: 0.85rem; color: var(--tinta-suave); }
-  .sobre h2 { font-size: clamp(2.2rem, 4.4vw, 3.5rem); max-width: 16ch; }
-  .sobre h2 em { color: var(--azul); }
-  .sobre__texto > p { max-width: 36rem; }
-  .sobre__texto > p:not(.lead):not(.eyebrow) { color: var(--tinta-suave); }
-  .trajetoria { list-style: none; margin: 2.5rem 0 2rem; padding: 0; border-top: 1px solid var(--tinta); max-width: 36rem; }
-  .trajetoria li { display: grid; grid-template-columns: 7.5rem 1fr; gap: 1rem; padding: 0.75rem 0; border-bottom: 1px solid var(--linha); font-size: 0.95rem; }
-  .trajetoria span { color: var(--azul); font-weight: 600; }
-  @media (min-width: 900px) { .sobre__grid { grid-template-columns: 440px 1fr; gap: 7rem; } .retrato { position: sticky; top: 120px; } }
-
-  /* MANIFESTO */
-  .manifesto__grid { display: grid; gap: 2rem 6rem; align-items: end; }
-  .manifesto h2 { font-size: clamp(2.6rem, 6vw, 5rem); line-height: 1; margin: 0; max-width: 12ch; }
-  .manifesto h2 em { color: var(--azul); }
-  .manifesto p { color: var(--tinta-suave); font-size: 1.1rem; max-width: 32rem; }
-  .manifesto .link-sec { color: var(--tinta); }
-  @media (min-width: 900px) { .manifesto__grid { grid-template-columns: 1.3fr 1fr; } }
-
-  /* ABORDAGEM */
-  .abordagem__topo h2 { max-width: 14ch; }
-  .abordagem__cols { display: grid; gap: 2.5rem; margin-top: 3rem; }
-  .abordagem__cols h3 { font-size: 1.6rem; }
-  .abordagem__cols p { color: var(--tinta-suave); margin: 0; }
-  .abordagem__cols > div { border-top: 1px solid var(--tinta); padding-top: 1.4rem; }
-  @media (min-width: 900px) { .abordagem__cols { grid-template-columns: repeat(3, 1fr); gap: 3.5rem; } }
+  /* MOMENTOS */
+  .momentos { margin-top: 2.2rem; }
+  @media (min-width: 760px) { .momentos { grid-template-columns: 1fr 1fr; gap: 0.8rem; } }
+  .momentos__fim { text-align: center; color: var(--tinta-suave); margin: 2rem auto 0; max-width: 38rem; }
 
   /* ATENDIMENTOS */
-  .atendimentos { display: grid; gap: 2.5rem; }
-  .atendimentos__nota { color: var(--tinta-suave); max-width: 22rem; font-size: 0.97rem; }
-  .indice { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--tinta); }
-  .indice__item { display: grid; gap: 0.2rem; padding: 1.2rem 0; border-bottom: 1px solid var(--linha); position: relative; }
-  .indice__item h3 { font-size: clamp(1.4rem, 2.3vw, 1.85rem); margin: 0; }
-  .indice__item p { margin: 0; color: var(--tinta-suave); font-size: 0.96rem; }
-  .indice__item h3 a { text-decoration: none; }
-  .indice__item h3 a::after { content: ''; position: absolute; inset: 0; }
-  .indice__item--link h3 a { text-decoration: underline; text-decoration-color: var(--azul); text-decoration-thickness: 1px; text-underline-offset: 6px; }
-  .indice__item--link:hover h3 a { color: var(--azul); }
-  @media (min-width: 900px) {
-    .atendimentos { grid-template-columns: 1fr 1.7fr; gap: 6rem; }
-    .indice__item { grid-template-columns: 1.15fr 1fr; gap: 2rem; align-items: baseline; }
-  }
+  .cards { display: grid; gap: 1.1rem; margin-top: 2rem; }
+  .card { background: var(--areia); border-radius: var(--raio); padding: 1.8rem; display: flex; flex-direction: column; }
+  .card h3 { font-size: 1.3rem; }
+  .card h3 a { color: inherit; text-decoration: none; }
+  .card p { color: var(--tinta-suave); flex: 1; }
+  .card .link-sec { font-size: 0.95rem; }
+  @media (min-width: 900px) { .cards { grid-template-columns: repeat(3, 1fr); } }
+  .outros { list-style: none; margin: 1.8rem 0 0; padding: 0; display: grid; gap: 0.2rem 2.5rem; color: var(--tinta-suave); }
+  .outros li { padding: 0.75rem 0; border-bottom: 1px solid var(--linha); }
+  .outros strong { color: var(--tinta); }
+  @media (min-width: 800px) { .outros { grid-template-columns: 1fr 1fr; } }
+
+  /* FRASE */
+  .frase { background: var(--azul-escuro); color: #fff; padding: clamp(4rem, 8vw, 6rem) 0; }
+  .frase blockquote { margin: 0 auto; max-width: 52rem; text-align: center; }
+  .frase p { font-size: clamp(1.45rem, 3vw, 2.15rem); font-weight: 600; line-height: 1.35; letter-spacing: -0.02em; margin-bottom: 1.4rem; text-wrap: balance; }
+  .frase footer { color: var(--texto-claro); font-weight: 600; }
+
+  /* SOBRE */
+  .sobre__grid { display: grid; gap: 3rem; align-items: start; }
+  .sobre__foto { margin: 0; max-width: 400px; width: 100%; }
+  .sobre__foto :global(img) { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--raio); }
+  .sobre__grid p { color: var(--tinta-suave); max-width: 38rem; }
+  .sobre__grid strong { color: var(--tinta); }
+  .trajetoria { list-style: none; margin: 1.8rem 0; padding: 0; max-width: 38rem; }
+  .trajetoria li { display: grid; grid-template-columns: 7.8rem 1fr; gap: 1rem; padding: 0.7rem 0; border-top: 1px solid var(--linha); font-size: 0.95rem; }
+  .trajetoria span { font-weight: 700; color: var(--azul); }
+  .sobre__crp { font-weight: 600; color: var(--tinta) !important; }
+  @media (min-width: 900px) { .sobre__grid { grid-template-columns: 400px 1fr; gap: 5rem; } }
+
+  /* INCLUSIVO */
+  .inclusivo { background: var(--azul-suave); border-radius: calc(var(--raio) + 8px); padding: clamp(2rem, 5vw, 3.5rem); display: grid; gap: 1.6rem; align-items: center; }
+  .inclusivo h2 { margin-bottom: 0.6rem; }
+  .inclusivo p { color: var(--tinta-suave); margin: 0; max-width: 40rem; }
+  @media (min-width: 900px) { .inclusivo { grid-template-columns: 1fr auto; gap: 3rem; } }
 
   /* PASSOS */
-  .passos__titulo { max-width: 18ch; }
-  .passos { list-style: none; margin: 3rem 0 0; padding: 0; display: grid; gap: 2.5rem; }
-  .passos li { border-top: 1px solid var(--tinta); padding-top: 1.4rem; }
-  .passos__n { display: block; font-family: var(--serif); font-variation-settings: 'SOFT' 100; font-style: italic; font-size: 3.2rem; line-height: 1; color: var(--azul); margin-bottom: 1rem; }
-  .passos h3 { font-size: 1.6rem; }
+  .passos { list-style: none; margin: 2.5rem 0 0; padding: 0; display: grid; gap: 1.1rem; }
+  .passos li { background: #fff; border-radius: var(--raio); padding: 1.8rem; }
+  .passos__n { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--azul-escuro); color: #fff; font-weight: 800; margin-bottom: 1.1rem; }
   .passos p { color: var(--tinta-suave); margin: 0; }
-  @media (min-width: 800px) { .passos { grid-template-columns: repeat(3, 1fr); gap: 3.5rem; } }
+  .passos__cta { margin-top: 2.5rem; }
+  @media (min-width: 800px) { .passos { grid-template-columns: repeat(3, 1fr); } }
 
   /* FAQ */
-  .faq { display: grid; gap: 2rem; }
-  @media (min-width: 900px) { .faq { grid-template-columns: 1fr 1.7fr; gap: 6rem; } }
+  .faq { display: grid; gap: 1.5rem; }
+  @media (min-width: 900px) { .faq { grid-template-columns: 1fr 1.8fr; gap: 4rem; } }
 
   /* CONTATO */
-  .contato__grid { display: grid; gap: 2.5rem; }
-  .contato h2 { max-width: 13ch; }
-  .contato__info { margin: 0; border-top: 1px solid var(--tinta); }
-  .contato__info > div { padding: 1rem 0; border-bottom: 1px solid var(--linha); display: grid; gap: 0.15rem; }
-  .contato__info dt { font-size: 0.86rem; font-weight: 600; color: var(--azul); letter-spacing: 0.02em; }
-  .contato__info dd { margin: 0; }
-  .contato__info a { text-decoration-color: var(--azul); }
-  .quebra { word-break: break-all; }
-  @media (min-width: 900px) {
-    .contato__grid { grid-template-columns: 1fr 1.4fr; gap: 6rem; }
-    .contato__info > div { grid-template-columns: 11rem 1fr; gap: 1.5rem; align-items: baseline; }
-  }
+  .contato { display: grid; gap: 1rem; }
+  .contato__item { display: flex; gap: 1rem; padding: 1.5rem; border: 1px solid var(--linha); border-radius: var(--raio); }
+  .contato__item > :global(svg) { width: 26px; height: 26px; flex: none; color: var(--azul); margin-top: 0.15rem; }
+  .contato__item h3 { font-size: 1.05rem; margin-bottom: 0.35rem; }
+  .contato__item p { margin: 0; color: var(--tinta-suave); font-size: 0.96rem; }
+  .sutil { font-size: 0.88rem; }
+  @media (min-width: 700px) { .contato { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1100px) { .contato { grid-template-columns: repeat(4, 1fr); } }
 </style>

@@ -6,11 +6,11 @@ import Logo from './Logo.astro';
 const temPosts = (await getCollection('blog', ({ data }) => !data.rascunho)).length > 0;
 const links = [
   { href: '/#sobre', label: 'Sobre' },
-  { href: '/#abordagem', label: 'Abordagem' },
+  { href: '/#como-funciona', label: 'Como funciona' },
   { href: '/terapia-de-casal-campo-grande/', label: 'Terapia de casal' },
   { href: '/psicologo-lgbt-campo-grande/', label: 'Terapia inclusiva' },
   ...(temPosts ? [{ href: '/blog/', label: 'Artigos' }] : []),
-  { href: '/#contato', label: 'Contato' },
+  { href: '/#duvidas', label: 'Dúvidas' },
 ];
 ---
 <header class="header">
@@ -18,8 +18,8 @@ const links = [
     <a href="/" class="marca" aria-label={`${SITE.marca}, página inicial`}>
       <Logo size={40} />
       <span class="marca__texto">
-        <span class="marca__nome">Mundo Humano</span>
-        <span class="marca__id">{SITE.profissional}, psicólogo clínico</span>
+        <span class="marca__nome">{SITE.profissional}</span>
+        <span class="marca__id">Psicólogo clínico, {SITE.crp}</span>
       </span>
     </a>
 
@@ -48,17 +48,17 @@ const links = [
 </script>
 
 <style>
-  .header { position: sticky; top: 0; z-index: 50; background: rgb(247 244 238 / 0.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--linha); }
+  .header { position: sticky; top: 0; z-index: 50; background: rgb(255 255 255 / 0.94); backdrop-filter: blur(10px); border-bottom: 1px solid var(--linha); }
   .header__inner { display: flex; align-items: center; justify-content: space-between; height: 80px; }
   .marca { display: flex; align-items: center; gap: 0.85rem; text-decoration: none; color: var(--tinta); }
   .marca__texto { display: grid; line-height: 1.15; }
-  .marca__nome { font-family: var(--serif); font-variation-settings: 'SOFT' 100; font-size: 1.35rem; }
+  .marca__nome { font-weight: 800; font-size: 1.12rem; letter-spacing: -0.02em; }
   .marca__id { font-size: 0.78rem; color: var(--tinta-suave); }
   .marca:hover .marca__nome { color: var(--azul); }
 
   .menu summary { list-style: none; cursor: pointer; width: 44px; height: 44px; display: grid; place-content: center; gap: 7px; }
   .menu summary::-webkit-details-marker { display: none; }
-  .menu summary span { display: block; width: 24px; height: 1.5px; background: var(--tinta); transition: transform 0.2s; }
+  .menu summary span { display: block; width: 24px; height: 2px; border-radius: 2px; background: var(--tinta); transition: transform 0.2s; }
   .menu[open] summary span:first-child { transform: translateY(4.25px) rotate(45deg); }
   .menu[open] summary span:last-child { transform: translateY(-4.25px) rotate(-45deg); }
   .menu ul {
@@ -68,7 +68,7 @@ const links = [
   }
   .menu li a:not(.btn) {
     display: block; padding: 0.85rem 0; color: var(--tinta); text-decoration: none;
-    font-family: var(--serif); font-variation-settings: 'SOFT' 100; font-size: 1.6rem; border-bottom: 1px solid var(--linha);
+    font-weight: 700; font-size: 1.35rem; letter-spacing: -0.02em; border-bottom: 1px solid var(--linha);
   }
   .menu__cta { margin-top: 1.5rem; }
 
@@ -76,7 +76,7 @@ const links = [
   @media (min-width: 1080px) {
     .menu { display: none; }
     .nav-desktop { display: flex; align-items: center; gap: 2rem; list-style: none; margin: 0; padding: 0; }
-    .nav-desktop a:not(.btn) { color: var(--tinta); text-decoration: none; font-size: 0.93rem; font-weight: 500; }
+    .nav-desktop a:not(.btn) { color: var(--tinta); text-decoration: none; font-size: 0.95rem; font-weight: 600; }
     .nav-desktop a:not(.btn):hover { color: var(--azul); }
     .nav-desktop .btn { min-height: 44px; padding: 0.6rem 1.35rem; }
   }
