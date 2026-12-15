@@ -14,12 +14,17 @@ interface Props {
   type?: 'website' | 'article';
   /** Blocos JSON-LD extras da página (FAQPage, BreadcrumbList, Service...) */
   schema?: Record<string, unknown>[];
+  /** Imagem de compartilhamento (1200x630) em /public. Padrão: /og.png */
+  og?: string;
+  ogAlt?: string;
 }
 
-const { seoTitle, title, noindex = false, description = SITE.descricao, type = 'website', schema = [] } = Astro.props;
+const { seoTitle, title, noindex = false, description = SITE.descricao, type = 'website', schema = [], og = '/og.png', ogAlt } = Astro.props;
 const fullTitle = seoTitle ?? (title ? `${title} | ${SITE.marca}` : `Psicólogo em Campo Grande (MS) | ${SITE.profissional}`);
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const ogImage = new URL('/og.png', Astro.site);
+const ogImage = new URL(og, Astro.site);
+const ogImageAlt = ogAlt ?? `${SITE.profissional}, psicólogo em ${SITE.cidade}/${SITE.uf}`;
+const GTM_ID = 'GTM-WCM7GNGD';
 
 const negocio = {
   '@context': 'https://schema.org',
@@ -29,7 +34,7 @@ const negocio = {
   description: SITE.descricao,
   url: Astro.site?.href,
   logo: new URL('/favicon.svg', Astro.site).href,
-  image: ogImage.href,
+  image: [new URL('/og.png', Astro.site).href],
   email: SITE.email,
   telephone: `+${SITE.whatsapp}`,
   priceRange: '$$',
@@ -75,12 +80,20 @@ const negocio = {
 <html lang="pt-BR">
   <head>
     <meta charset="utf-8" />
+    <!-- Google Tag Manager -->
+    <script is:inline define:vars={{ GTM_ID }}>
+      (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer',GTM_ID);
+    </script>
+    <!-- End Google Tag Manager -->
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     {noindex && <meta name="robots" content="noindex, follow" />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <meta name="theme-color" content="#f7f2ea" />
     <meta name="geo.region" content="BR-MS" />
@@ -95,12 +108,20 @@ const negocio = {
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:alt" content={ogImageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
 
     <script type="application/ld+json" set:html={JSON.stringify(negocio)} />
     {schema.map((s) => <script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', ...s })} />)}
   </head>
   <body>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`} height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
     <a class="skip" href="#conteudo">Pular para o conteúdo</a>
     <Header />
     <main id="conteudo">

@@ -26,7 +26,7 @@ const schema = [
 ];
 const relacionados = d.relacionados.filter((s) => PAGINAS[s]);
 ---
-<Base seoTitle={d.seoTitle} description={d.description} schema={schema}>
+<Base seoTitle={d.seoTitle} description={d.description} schema={schema} og={`/og/${pagina.id}.png`} ogAlt={`${d.h1}: Marcel Paulino, psicólogo`}>
   <section class="page-hero">
     <div class="wrap">
       <nav class="breadcrumb" aria-label="Você está em">
