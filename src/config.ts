@@ -8,7 +8,7 @@ export const SITE = {
   crp: 'CRP 14/05302-8',
   cidade: 'Campo Grande',
   uf: 'MS',
-  endereco: 'Rua Patagônia, 443B – Sala 3',
+  endereco: 'Rua Patagônia, 410',
   bairro: 'Jardim Bela Vista',
   mapa: 'https://maps.app.goo.gl/ABQ4mcwYxtmeH3Lw6',
   email: 'mlpaulino@gmail.com',
