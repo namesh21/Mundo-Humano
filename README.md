@@ -41,11 +41,12 @@ rascunho: false
 - Botão flutuante de WhatsApp e aviso de crise (CVV 188 / SAMU 192) no rodapé
 - Sem depoimentos de pacientes nem promessa de resultado, seguindo as orientações do CFP sobre publicidade
 
-## Publicação (Vercel)
+## Publicação (Cloudflare Pages)
 
-- Framework: Astro · Build: `npm run build` · Saída: `dist` (já definido em `vercel.json`)
-- **Node 22.23+** (exigido pelo Astro 7). Em *Project Settings → Build and Deployment → Node.js Version*, use 22.x ou 24.x.
-- Domínio: `www.mundohumano.com.br` como principal; `mundohumano.com.br` redireciona para o www (regra em `vercel.json`).
+- Projeto Pages `mundo-humano`, conectado a este repositório: cada push na `main` publica sozinho.
+- Build: `npm run build` · Saída: `dist` · Node 24 (definido em `.nvmrc`; o Astro 7 exige 22.23+).
+- Cabeçalhos de segurança e cache em `public/_headers`.
+- Domínio: `www.mundohumano.com.br` como principal. O redirecionamento de `mundohumano.com.br` para o www é uma regra de redirecionamento na zona do Cloudflare (não fica no repositório).
 
 ## Páginas e palavras-chave
 
