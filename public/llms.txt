@@ -1,0 +1,15 @@
+# Mundo Humano
+
+> Consultório de psicologia em Campo Grande/MS, do psicólogo Marcel Paulino (CRP 14/05302-8). Psicoterapia para adolescentes, adultos, casais e famílias, presencial (Jardim Bela Vista) e online. Atendimento inclusivo para pessoas LGBTQIA+.
+
+## Páginas principais
+
+- [Início](https://www.mundohumano.com.br/): apresentação e formas de atendimento
+- [Sobre](https://www.mundohumano.com.br/sobre/): formação e abordagem do psicólogo
+- [Psicólogo LGBT em Campo Grande](https://www.mundohumano.com.br/psicologo-lgbt-campo-grande/)
+- [Terapia de casal em Campo Grande](https://www.mundohumano.com.br/terapia-de-casal-campo-grande/)
+- [Contato](https://www.mundohumano.com.br/contato/): WhatsApp, e-mail e agendamento
+
+## Opcional
+
+- [Sitemap](https://www.mundohumano.com.br/sitemap-index.xml)

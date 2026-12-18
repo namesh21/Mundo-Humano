@@ -5,6 +5,10 @@
   X-Frame-Options: SAMEORIGIN
   Permissions-Policy: camera=(), microphone=(), geolocation=()
 
+# Descoberta por agentes (RFC 8288), apenas na home
+/
+  Link: </llms.txt>; rel="describedby"; type="text/plain", </sitemap-index.xml>; rel="sitemap"; type="application/xml"
+
 # Arquivos com hash no nome: cache de 1 ano
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
